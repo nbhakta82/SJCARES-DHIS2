@@ -1,0 +1,13 @@
+0:00 1. Welcome
+0:14 2. What the registry collects, and when
+0:47 3. Log in: the registry opens straight away
+1:14 4. Search first, so no child is registered twice
+1:36 5. Register the patient
+2:07 6. The patient's dashboard
+2:26 7. Diagnosis
+3:01 8. Staging, with the Toronto guidelines
+3:23 9. Treatment
+3:46 10. Follow-Up, once a year
+4:16 11. Checks, saving and completing
+4:41 12. See your hospital's numbers
+4:58 13. Questions

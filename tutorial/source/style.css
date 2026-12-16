@@ -1,0 +1,83 @@
+/* Look of the SJCARES DHIS2 tutorial video. Same colours and typeface as the SHEENA training video (assets/tokens.css). */
+@import url("assets/tokens.css");
+@font-face { font-family: 'Open Sans'; src: url("assets/OpenSans-latin-wght.woff2") format("woff2"); font-weight: 300 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body { font-family: var(--font); color: var(--text); background: var(--bg); position: relative; }
+.hidden { visibility: hidden; }
+
+/* ---------- title card */
+body.title { background: #fff; }
+.t-logo { position: absolute; left: 80px; top: 60px; height: 112px; }
+.t-main { position: absolute; left: 0; right: 0; top: 270px; text-align: center; }
+.t-kicker { display: inline-block; font-size: 28px; font-weight: 700; letter-spacing: 3px; color: var(--red); text-transform: uppercase; }
+.t-main h1 { font-size: 92px; font-weight: 800; color: var(--navy); margin-top: 18px; letter-spacing: -1px; }
+.t-main h2 { font-size: 38px; font-weight: 400; color: var(--text); margin-top: 18px; }
+.t-main .by { font-size: 30px; color: var(--title); margin-top: 34px; }
+.t-rule { width: 120px; height: 6px; background: var(--red); margin: 30px auto 0; border-radius: 3px; }
+.toc-g { position: absolute; left: 80px; right: 80px; bottom: 70px; background: var(--bg); border-radius: 12px; padding: 26px 34px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 20px; font-size: 22px; }
+.toc-g::before { content: "CHAPTERS"; grid-column: 1 / -1; font-size: 17px; font-weight: 800; letter-spacing: 1.5px; color: var(--title); }
+.toc-g b { color: var(--red); margin-right: 8px; }
+.title-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--navy); border-top: 5px solid var(--red); }
+
+/* ---------- chapter frame */
+header { height: 118px; background: #fff; border-bottom: 4px solid var(--navy); display: flex; align-items: center; padding: 0 48px; gap: 28px; }
+header .num { width: 64px; height: 64px; border-radius: 14px; background: var(--navy); color: #fff; font-size: 34px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; }
+header h1 { font-size: 44px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+header p { font-size: 20px; color: var(--text-muted); margin-top: 4px; }
+header img { margin-left: auto; height: 64px; }
+.tabs { height: 54px; display: flex; align-items: center; gap: 6px; padding: 0 48px; background: #fff; border-bottom: 1px solid var(--border-soft); }
+.tabs span { font-size: 17px; color: var(--text-muted); padding: 7px 12px; border-radius: 20px; white-space: nowrap; }
+.tabs span i { font-style: normal; font-weight: 800; margin-right: 6px; color: var(--border); }
+.tabs span.done { color: var(--title); } .tabs span.done i { color: var(--blue); }
+.tabs span.cur { background: var(--navy); color: #fff; font-weight: 700; } .tabs span.cur i { color: #ffd76a; }
+main { position: absolute; top: 172px; left: 0; right: 0; bottom: 56px; padding: 30px 48px; }
+footer { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: var(--navy); color: #fff; font-size: 18px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 48px; }
+footer b { color: #ffd76a; }
+.progress { position: absolute; left: 0; bottom: 56px; height: 6px; background: var(--red); }
+
+/* ---------- screenshot + steps */
+.two { display: flex; gap: 40px; height: 100%; }
+.two .left { flex: 0 0 1240px; position: relative; }
+.two .right { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.browser { position: absolute; inset: 0; background: #fff; border-radius: 12px; box-shadow: var(--shadow); overflow: hidden;
+  border: 1px solid var(--border); display: flex; flex-direction: column; }
+.win-bar { height: 40px; background: var(--bg-soft); display: flex; align-items: center; gap: 8px; padding: 0 16px; flex: none; }
+.win-bar i { width: 13px; height: 13px; border-radius: 50%; background: var(--border); }
+.win-bar span { margin-left: 14px; font-size: 16px; color: var(--text-muted); background: #fff; padding: 3px 16px; border-radius: 6px; }
+.shot { position: relative; flex: 1; overflow: hidden; }
+.shot img { width: 100%; display: block; }
+.zoom { position: relative; }
+.hbox { position: absolute; border: 5px solid var(--red); border-radius: 10px; box-shadow: 0 0 0 9999px rgba(15, 27, 46, 0.18); }
+.hlab { position: absolute; left: -5px; background: var(--red); color: #fff; font-size: 20px; font-weight: 700; padding: 5px 14px;
+  border-radius: 6px; white-space: nowrap; }
+.steps { list-style: none; }
+.steps li { position: relative; padding: 18px 20px 18px 74px; margin-bottom: 14px; background: #fff; border-radius: 12px;
+  font-size: 27px; line-height: 1.32; color: var(--text); box-shadow: var(--shadow); border-left: 6px solid transparent; }
+.steps li b.n { position: absolute; left: 18px; top: 17px; width: 40px; height: 40px; border-radius: 50%; background: var(--bg-soft);
+  color: var(--navy); font-size: 21px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.steps li.hl { border-left-color: var(--red); background: var(--red-tint); }
+.steps li.hl b.n { background: var(--red); color: #fff; }
+.steps li small { display: block; font-size: 21px; color: var(--text-muted); margin-top: 4px; }
+
+/* ---------- text cards */
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 10px; }
+.card { background: #fff; border-radius: 14px; box-shadow: var(--shadow); padding: 34px 38px; border-top: 6px solid var(--navy); }
+.card.hl { border-top-color: var(--red); }
+.card h3 { font-size: 32px; color: var(--navy); font-weight: 800; }
+.card p { font-size: 26px; color: var(--text); margin-top: 12px; line-height: 1.4; }
+.lead { font-size: 32px; color: var(--title); margin-bottom: 26px; max-width: 1500px; line-height: 1.35; }
+.timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 70px; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 12%; right: 12%; top: 54px; height: 6px; background: var(--border); }
+.tl { text-align: center; position: relative; padding: 0 20px; }
+.tl .dot { width: 114px; height: 114px; border-radius: 50%; background: #fff; border: 6px solid var(--navy); margin: 0 auto;
+  display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; color: var(--navy); position: relative; }
+.tl.hl .dot { background: var(--navy); color: #fff; border-color: var(--red); }
+.tl h3 { font-size: 34px; color: var(--navy); margin-top: 26px; font-weight: 800; }
+.tl p { font-size: 25px; color: var(--text); margin-top: 10px; line-height: 1.35; }
+.tl small { display: block; font-size: 21px; color: var(--text-muted); margin-top: 10px; }
+.thanks { text-align: center; margin-top: 50px; font-size: 40px; color: var(--navy); font-weight: 700; }
+.thanks img { height: 96px; display: block; margin: 0 auto 30px; }

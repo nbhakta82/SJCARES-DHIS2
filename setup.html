@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set-up guide · SJCARES Registry on DHIS2</title>
+<meta name="description" content="Step by step, in plain language: set up the SJCARES Registry on DHIS2 on your own computer to try it, or on your hospital's DHIS2 server for real use.">
+<link rel="stylesheet" href="tutorial/source/assets/tokens.css">
+<link rel="stylesheet" href="site.css"></head><body>
+
+<header><div class="stripe"></div><div class="bar">
+  <a class="brand" href="index.html"><img src="img/stjude-childrens-logo.png" alt="St. Jude Children's Research Hospital"><i></i><span class="word">SJCARES Registry</span></a>
+  <nav><a href="index.html">Home</a><a href="#computer">On your computer</a><a href="#server">On your server</a><a href="#help">Help</a></nav>
+</div></header>
+
+<div class="guide-hero"><div class="wrap">
+  <a class="crumb" href="index.html">&larr; SJCARES Registry on DHIS2</a>
+  <h1>Set-up guide</h1>
+  <p>There are two ways to set up the registry. Choose the one that fits, and follow the steps in order.
+    You do not need to know anything about programming.</p>
+  <div class="pick">
+    <a href="#computer"><b>On your own computer</b><span>To try the registry and to train your team. A private practice copy, with a made-up hospital.</span></a>
+    <a class="server" href="#server"><b>On your hospital's server</b><span>For real patients, on a DHIS2 server your hospital or country already runs. For your DHIS2 administrator.</span></a>
+  </div>
+</div></div>
+
+<div class="wrap">
+
+<!-- ======================================================= COMPUTER -->
+<section class="track" id="computer">
+  <h2>Path 1</h2><h3>On your own computer <span class="tag">To try and train</span></h3>
+  <p class="lead">This puts a private copy of DHIS2 with the registry on your laptop. Only you can see it, and it works
+    without the internet once it is set up. It is for practice: never enter real patients in it.</p>
+  <div class="need">
+    <div><b>A Windows or Mac computer</b>With at least 8 GB of memory and 5 GB of free space.</div>
+    <div><b>About 30 minutes</b>Most of it is waiting for downloads, once.</div>
+    <div><b>An internet connection</b>For the first set-up only.</div>
+  </div>
+
+  <ol class="steps">
+    <li><h4>Download the registry package</h4>
+      <p><a class="btn small primary" href="downloads/SJCARES-DHIS2-Package.zip" download>Download the package (.zip)</a></p>
+      <p>Open the downloaded file to unzip it. You get a folder called <b>SJCARES-DHIS2-Package</b>. Leave everything inside it as it is.</p></li>
+
+    <li><h4>Install the two free programs DHIS2 needs</h4>
+      <div class="choice">
+        <div><h5>Docker Desktop</h5><p>Runs DHIS2 on your computer. Download it from <a href="https://www.docker.com/products/docker-desktop/">docker.com</a>, install it, and open it once. On Windows, accept if it asks to install anything else, and restart if asked.</p></div>
+        <div><h5>Python</h5><p>Adds the registry to DHIS2. <b>Windows:</b> install it from <a href="https://www.python.org/downloads/">python.org</a> and tick <i>Add python.exe to PATH</i> on the first screen. <b>Mac:</b> it is usually there already; if the Mac offers to install "command line developer tools" later, say yes.</p></div>
+      </div>
+      <p class="tip">Installing Docker Desktop needs administrator rights on the computer. On a Mac without them, see <a href="#nodocker">"A Mac without Docker"</a> below.</p></li>
+
+    <li><h4>Open a command window in the package folder</h4>
+      <p>You will type (or copy and paste) two short commands. To open the window:</p>
+      <ul>
+        <li><b>Mac:</b> press <kbd>⌘ Command</kbd> + <kbd>Space</kbd>, type <b>Terminal</b>, press <kbd>Enter</kbd>.</li>
+        <li><b>Windows:</b> click Start, type <b>PowerShell</b>, press <kbd>Enter</kbd>.</li>
+      </ul>
+      <p>Then type <code>cd</code> and a space, <b>drag the SJCARES-DHIS2-Package folder into the window</b>, and press <kbd>Enter</kbd>.
+        The window is now "inside" the folder.</p></li>
+
+    <li><h4>Start DHIS2</h4>
+      <p>Make sure Docker Desktop is open, then copy this into the window and press <kbd>Enter</kbd>:</p>
+      <pre>docker compose -f local-setup/docker/docker-compose.yml up -d</pre>
+      <p>The first time, this downloads DHIS2 (about 1 GB) and then takes 3 to 5 minutes to start. You can carry on with the next step while it starts.</p></li>
+
+    <li><h4>Add the registry</h4>
+      <p>Copy this into the same window and press <kbd>Enter</kbd>:</p>
+      <div class="choice">
+        <div><h5>Mac</h5><pre>python3 local-setup/load_sjcares.py --demo-hospital --analytics</pre></div>
+        <div><h5>Windows</h5><pre>python local-setup/load_sjcares.py --demo-hospital --analytics</pre></div>
+      </div>
+      <p>When it asks for a password, just press <kbd>Enter</kbd>. It waits until DHIS2 is ready, adds the registry and a practice
+        hospital called <b>Demo Children's Hospital</b>, and ends with <b>Done</b>.</p></li>
+
+    <li><h4>Open the registry</h4>
+      <p>In your web browser, go to <a href="http://localhost:8080">http://localhost:8080</a> and log in:</p>
+      <ul><li>Username: <code>admin</code></li><li>Password: <code>district</code></li></ul>
+      <p class="done">The <b>Capture</b> app opens with the SJCARES Childhood Cancer Registry and Demo Children's Hospital. You are ready to practise.</p>
+      <p>Next: watch the <a href="index.html#train">5-minute tutorial</a> and register a pretend patient from start to finish.</p></li>
+  </ol>
+
+  <h4 style="margin-top:28px">Stopping and starting again later</h4>
+  <p style="margin-bottom:8px">Open the command window in the package folder (step 3), make sure Docker Desktop is open, and use:</p>
+  <div class="choice">
+    <div><h5>Stop</h5><pre>docker compose -f local-setup/docker/docker-compose.yml stop</pre></div>
+    <div><h5>Start again</h5><pre>docker compose -f local-setup/docker/docker-compose.yml up -d</pre></div>
+  </div>
+  <p style="font-size:15px">Your practice patients are kept between starts. Then open <a href="http://localhost:8080">http://localhost:8080</a> again after a minute or two.</p>
+
+  <details class="card" id="nodocker" style="margin-top:20px"><summary>A Mac without Docker (no administrator rights needed)</summary>
+    <p>Instead of steps 2 and 4: open Terminal in the package folder (step 3) and copy in:</p>
+    <pre>bash local-setup/install-dhis2-mac-linux.sh</pre>
+    <p>This downloads everything DHIS2 needs (about 700 MB) into one folder in your home folder, called <b>dhis2-local</b>, and takes 10 to 20 minutes. Then start DHIS2 with:</p>
+    <pre>~/dhis2-local/start-dhis2.sh</pre>
+    <p>and carry on with step 5 above. Later, stop it with <code>~/dhis2-local/stop-dhis2.sh</code> (this takes about a minute) and start it again with the start command. To remove it all, delete the <b>dhis2-local</b> folder.</p>
+    <p style="font-size:15px">If it says a <b>port is already in use</b>, another copy of DHIS2 (or a similar program) is running on this computer. Stop that one first, then run the command again.</p>
+  </details>
+</section>
+
+<!-- ======================================================= SERVER -->
+<section class="track server" id="server">
+  <h2>Path 2</h2><h3>On your hospital's server <span class="tag">For real patients</span></h3>
+  <p class="lead">For hospitals or countries that already run DHIS2. Your DHIS2 administrator does this once; registry staff
+    then simply log in. Share this page with them.</p>
+  <div class="need">
+    <div><b>DHIS2 version 2.40 or later</b>Built and tested on 2.43.</div>
+    <div><b>An administrator account</b>One that can import metadata (system settings and programs).</div>
+    <div><b>Your hospital's ID in DHIS2</b>Step 1 shows how to find it.</div>
+  </div>
+
+  <ol class="steps">
+    <li><h4>Find your hospital's ID</h4>
+      <p>In DHIS2, open the <b>Maintenance</b> app &rarr; <b>Organisation unit</b>. Find your hospital, click the menu beside it and choose
+        <b>Show details</b>. Copy the <b>ID</b>: a code of 11 letters and numbers, such as <code>Ab3dE5gH7jK</code>.</p>
+      <p class="tip">If your hospital is not in DHIS2 yet, add it there first. Several hospitals? You will add each ID in step 3.</p></li>
+
+    <li><h4>Download the registry package</h4>
+      <p><a class="btn small primary" href="downloads/SJCARES-DHIS2-Package.zip" download>Download the package (.zip)</a></p>
+      <p>Unzip it on any computer that has Python and can reach your DHIS2 server. Open a command window inside the folder
+        (as in <a href="#computer">Path 1, step 3</a>).</p></li>
+
+    <li><h4>Add the registry to your server</h4>
+      <p>Copy this, replace the three parts in capitals with your own, and press <kbd>Enter</kbd> (on Windows, type <code>python</code> instead of <code>python3</code>):</p>
+      <pre>python3 local-setup/load_sjcares.py --server https://YOUR-DHIS2-ADDRESS --user YOUR-USERNAME --org-unit YOUR-HOSPITAL-ID</pre>
+      <p>It asks for your password, then:</p>
+      <ul>
+        <li>first <b>checks</b> everything without changing anything, and stops if there is a problem;</li>
+        <li>adds the registry and <b>links it to your hospital</b> (for more than one hospital, repeat <code>--org-unit ID</code>);</li>
+        <li>makes the <b>Capture</b> app the page people see when they log in.</li>
+      </ul>
+      <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--sjc-blue);font-weight:700">Prefer not to use a command window?</summary>
+        <p>In DHIS2: <b>Import/Export</b> app &rarr; <b>Metadata import</b> &rarr; choose <code>sjcares_registry_metadata.json</code> from the folder &rarr;
+          run a <b>Dry run</b> first, then <b>Import</b>. Then <b>Maintenance</b> &rarr; <b>Program</b> &rarr; <i>SJCARES Childhood Cancer Registry</i> &rarr;
+          <b>Access</b>: tick your hospital and save. Last, <b>System Settings</b> &rarr; <b>Appearance</b> &rarr; <b>Start page</b>: <b>Capture</b>.</p></details></li>
+
+    <li><h4>Give registry staff access</h4>
+      <ul>
+        <li>Make a <b>user role</b> for registry staff that includes the <b>Capture</b> app and tracker data entry.</li>
+        <li>Make a <b>user group</b> (for example "SJCARES registry") and share the registry program with it, so only that group can see it.</li>
+        <li>Give each person a DHIS2 account in that role and group, linked to your hospital for <b>data entry</b> and <b>search</b>.</li>
+      </ul>
+      <p class="done">Staff log in and land straight in the registry. The <a href="index.html#train">tutorial video and written guide</a> show them the rest.</p></li>
+
+    <li><h4>Before entering real patients</h4>
+      <p>Names, ID numbers and addresses are protected health information. Check that:</p>
+      <ul>
+        <li>the server uses <b>HTTPS</b> (the address starts with https://) and is backed up;</li>
+        <li>only the registry user group can see the registry (the package arrives open to all users, so an administrator can find it);</li>
+        <li>default passwords such as <code>district</code> are changed;</li>
+        <li>your hospital's rules for patient data, ethics approval and data agreements are followed.</li>
+      </ul></li>
+  </ol>
+
+  <h4 style="margin-top:28px">Updating later</h4>
+  <p style="font-size:16px;max-width:860px">When a new version appears on the <a href="index.html#updates">home page</a>, download the package again and run the same
+    command as in step 3. It updates the registry in place and keeps your hospitals, your users and your patients.</p>
+</section>
+
+<!-- ======================================================= HELP -->
+<section id="help" class="faq">
+  <h2>Help</h2><h3>If something does not work</h3>
+  <details><summary>The page at localhost:8080 does not open</summary><p>DHIS2 is still starting: wait two more minutes and refresh. The first start can take up to 5 minutes. Check that Docker Desktop is open (or that you ran the start command on a Mac without Docker).</p></details>
+  <details><summary>"docker: command not found" or "cannot connect to the Docker daemon"</summary><p>Docker Desktop is not installed or not open. Open it, wait until it says it is running, and try again.</p></details>
+  <details><summary>"python3 (or python) is not recognised"</summary><p>Python is not installed, or on Windows the box <i>Add python.exe to PATH</i> was not ticked. Install Python again from python.org with that box ticked, then open a new PowerShell window.</p></details>
+  <details><summary>The registry script says the server refused the user name or password</summary><p>On your own computer, press <kbd>Enter</kbd> for the password (it uses <code>district</code>). On a server, use an administrator account that can import metadata.</p></details>
+  <details><summary>The script says the dry run found problems</summary><p>Nothing was changed. The messages show what DHIS2 objected to; most often an older DHIS2 version (2.40 or later is needed) or missing rights. Send the messages to your DHIS2 administrator.</p></details>
+  <details><summary>The dashboard shows "No data"</summary><p>The dashboard counts patients only after DHIS2 rebuilds its "analytics tables": each night if your administrator has scheduled it, or at once from <b>Data Administration</b> &rarr; <b>Analytics tables</b> &rarr; <b>Start export</b>.</p></details>
+  <p style="margin-top:16px;font-size:15px">More help: the <a href="https://docs.dhis2.org/">DHIS2 documentation</a>, the <a href="https://community.dhis2.org/">DHIS2 community forum</a>,
+    and the free courses of the <a href="https://academy.dhis2.org/">DHIS2 Academy</a>. Questions about the registry: Nickhill Bhakta, St. Jude Global.</p>
+</section>
+
+</div>
+
+<footer><div class="links2"><a href="index.html">Home</a><a href="https://global.stjude.org/en-us/tools/sj-cares-tools/registry.html">SJCARES Registry</a><a href="https://sjcaresregistry.stjude.org/">SJCARES Registry Dashboard</a><a href="https://www.cure4kids.org/">Cure4Kids</a><a href="https://dhis2.org/">DHIS2</a></div>
+<div class="copy">SJCARES Registry on DHIS2 &middot; developed at St. Jude Global, St. Jude Children's Research Hospital &middot; Draft, shared for hospitals building their own registry</div><div class="stripe"></div></footer>
+
+<script>
+document.querySelectorAll('pre').forEach(p => { const b = document.createElement('button'); b.textContent = 'Copy';
+  b.onclick = () => { navigator.clipboard.writeText(p.firstChild.textContent.trim()); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); };
+  p.appendChild(b); });
+</script>
+</body></html>

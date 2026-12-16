@@ -1,0 +1,293 @@
+WEBVTT
+
+1
+00:00:01.500 --> 00:00:02.062
+Welcome.
+
+2
+00:00:02.062 --> 00:00:08.520
+This short video shows how to register a child with cancer in the SJCARES Registry on DHIS2,
+
+3
+00:00:08.520 --> 00:00:13.575
+and how to complete each form, from the first visit to yearly follow-up.
+
+4
+00:00:15.380 --> 00:00:19.988
+The SJCARES Registry is a hospital-based childhood cancer registry.
+
+5
+00:00:19.988 --> 00:00:26.041
+It collects only the information that matters, so busy hospitals can keep it up to date.
+
+6
+00:00:26.041 --> 00:00:27.967
+Your hospital owns its data.
+
+7
+00:00:28.680 --> 00:00:33.245
+On Day 0, the day the child first comes to your hospital, you register them.
+
+8
+00:00:33.960 --> 00:00:38.282
+Within three months, you complete the Diagnosis and Staging forms.
+
+9
+00:00:38.282 --> 00:00:42.277
+Then the Treatment form, and a Follow-Up every twelve months.
+
+10
+00:00:42.277 --> 00:00:46.141
+DHIS2 schedules each form for you, so nothing is forgotten.
+
+11
+00:00:47.980 --> 00:00:50.683
+Open your DHIS2 address in a web browser,
+
+12
+00:00:50.683 --> 00:00:55.297
+and log in with the username and password your administrator gave you.
+
+13
+00:00:56.000 --> 00:01:02.229
+DHIS2 opens the Capture app straight away, because the registry sets it as the start page.
+
+14
+00:01:02.229 --> 00:01:08.388
+At the top, check that the program is the SJCARES Childhood Cancer Registry and that your
+
+15
+00:01:08.388 --> 00:01:09.842
+hospital is selected.
+
+16
+00:01:09.842 --> 00:01:13.856
+Below is the list of patients registered at your hospital.
+
+17
+00:01:15.660 --> 00:01:19.416
+Before you register a new patient, always search first.
+
+18
+00:01:19.416 --> 00:01:24.812
+Click Search, and look for the child by SJCARES ID or by medical record number.
+
+19
+00:01:25.520 --> 00:01:28.457
+You can also search by name and date of birth.
+
+20
+00:01:28.457 --> 00:01:32.033
+If the child is already there, open the existing record.
+
+21
+00:01:32.033 --> 00:01:35.035
+If not, you can register them from the results.
+
+22
+00:01:36.860 --> 00:01:40.743
+If the child is not found, click Create new SJCARES patient.
+
+23
+00:01:41.480 --> 00:01:45.866
+Enter Day 0, the date the child first presented or was admitted.
+
+24
+00:01:45.866 --> 00:01:50.525
+The SJCARES ID is created for you, so you never have to make one up.
+
+25
+00:01:51.240 --> 00:01:53.072
+Fill in the child's details.
+
+26
+00:01:53.072 --> 00:01:55.426
+Fields with a red star are required.
+
+27
+00:01:55.426 --> 00:02:00.136
+If something does not apply, such as a national ID, tick Not applicable.
+
+28
+00:02:00.840 --> 00:02:04.419
+The field it replaces disappears, and is no longer required.
+
+29
+00:02:04.419 --> 00:02:06.685
+When the form is finished, click Save.
+
+30
+00:02:08.500 --> 00:02:11.360
+After saving, you see the patient's dashboard.
+
+31
+00:02:11.360 --> 00:02:13.847
+On the left are the four registry forms.
+
+32
+00:02:13.847 --> 00:02:16.707
+To start one, click New event under that form.
+
+33
+00:02:16.707 --> 00:02:20.127
+To open a form you have already started, click its row.
+
+34
+00:02:20.840 --> 00:02:25.704
+On the right is the patient's profile and enrollment, with Day 0 and your hospital.
+
+35
+00:02:27.540 --> 00:02:32.085
+In the Diagnosis form, enter the dates of the first symptoms and assessment,
+
+36
+00:02:32.085 --> 00:02:34.836
+and whether the cancer diagnosis is confirmed.
+
+37
+00:02:35.560 --> 00:02:38.538
+Then choose the topography and morphology.
+
+38
+00:02:38.538 --> 00:02:43.005
+Just start typing a code or a word to search the ICD-O-3 lists.
+
+39
+00:02:43.720 --> 00:02:46.017
+Two things happen automatically.
+
+40
+00:02:46.017 --> 00:02:52.263
+Age at diagnosis is calculated, and the ICCC-3 code is assigned from the morphology and
+
+41
+00:02:52.263 --> 00:02:53.053
+topography.
+
+42
+00:02:53.053 --> 00:02:58.078
+If a date is out of order, or the site does not match the child's sex,
+
+43
+00:02:58.078 --> 00:03:00.232
+DHIS2 tells you straight away.
+
+44
+00:03:02.060 --> 00:03:08.180
+The Staging form shows only the questions for this child's cancer, based on the ICCC-3 code.
+
+45
+00:03:08.180 --> 00:03:13.900
+A child with leukaemia sees the central nervous system and white cell count questions.
+
+46
+00:03:14.600 --> 00:03:18.841
+Answer Toronto Tier 1, then the Tier 2 question if one appears.
+
+47
+00:03:18.841 --> 00:03:22.813
+The full definitions are behind the small information icon.
+
+48
+00:03:24.620 --> 00:03:27.515
+The Treatment form records the first treatment.
+
+49
+00:03:27.515 --> 00:03:31.642
+Say whether curative treatment was given entirely at your hospital.
+
+50
+00:03:31.642 --> 00:03:36.631
+If not, choose the reason, including treatment at another centre, or abandonment.
+
+51
+00:03:37.360 --> 00:03:41.057
+If yes, add the start date and tick each treatment given:
+
+52
+00:03:41.057 --> 00:03:45.339
+chemotherapy, radiation, surgery, transplant, and palliative care.
+
+53
+00:03:47.140 --> 00:03:48.952
+Every year, add one Follow-Up.
+
+54
+00:03:48.952 --> 00:03:52.576
+From the second year, the form remembers last year's answer.
+
+55
+00:03:52.576 --> 00:03:57.529
+If the child was in remission, it simply asks whether they are still in remission.
+
+56
+00:03:58.240 --> 00:04:01.619
+The remission status at the end of the year is worked out for you,
+
+57
+00:04:01.619 --> 00:04:03.360
+and carried into next year's form.
+
+58
+00:04:04.080 --> 00:04:08.603
+Then record any treatment since the last follow-up, including abandonment,
+
+59
+00:04:08.603 --> 00:04:10.376
+and the child's vital status.
+
+60
+00:04:10.376 --> 00:04:14.960
+If the child has died, the questions on the cause and date of death appear.
+
+61
+00:04:16.780 --> 00:04:19.538
+The registry checks your entries as you type.
+
+62
+00:04:19.538 --> 00:04:24.319
+A red message is an error, and must be fixed before the form can be completed.
+
+63
+00:04:24.319 --> 00:04:26.158
+A yellow message is a warning:
+
+64
+00:04:26.158 --> 00:04:28.855
+check the value, and keep it if it is right.
+
+65
+00:04:29.560 --> 00:04:33.694
+If you need to stop, save without completing, and come back later.
+
+66
+00:04:33.694 --> 00:04:36.700
+When a form is finished, tick Complete and save.
+
+67
+00:04:36.700 --> 00:04:40.333
+And never put names or other identifiers in comment boxes.
+
+68
+00:04:42.140 --> 00:04:47.224
+Finally, open the Dashboard app to see your hospital's registry at a glance:
+
+69
+00:04:47.224 --> 00:04:53.245
+patients registered, confirmed cancers, deaths and abandonment, and cases by ICCC-3 group.
+
+70
+00:04:53.245 --> 00:04:57.393
+These numbers can support your hospital's quality improvement.
+
+71
+00:04:59.220 --> 00:05:03.378
+Search first, register on Day 0, and add one follow-up every year.
+
+72
+00:05:03.378 --> 00:05:07.032
+Thank you for keeping your hospital's registry up to date.
+
+73
+00:05:07.032 --> 00:05:09.993
+If you have questions, talk to Nickhill Bhakta.

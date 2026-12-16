@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registering a patient in the SJCARES Registry on DHIS2</title>
+<style>
+@font-face { font-family: 'Open Sans'; src: url("source/assets/OpenSans-latin-wght.woff2") format("woff2"); font-weight: 300 800; }
+:root { --navy:#002856; --blue:#1f6dc9; --title:#0b3a7a; --red:#D11947; --text:#1b2a41; --muted:#5d6b82; --border:#dfe5ee; --bg:#f4f6fa; --tint:#e7f2ff;
+  --shadow: 0 1px 2px rgba(0,40,86,.06), 0 4px 14px rgba(0,40,86,.06); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Open Sans', system-ui, sans-serif; color: var(--text); background: var(--bg); padding-bottom: 60px; }
+header { background: #fff; border-bottom: 3px solid var(--navy); display: flex; align-items: center; gap: 20px; padding: 14px 28px; flex-wrap: wrap; }
+header img.s { height: 54px; } header img.g { height: 56px; margin-left: auto; }
+header h1 { font-size: 24px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: .4px; }
+header p { font-size: 14px; color: var(--muted); }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; padding: 24px 28px; max-width: 1600px; margin: 0 auto; }
+video { width: 100%; border-radius: 8px; box-shadow: var(--shadow); background: #000; display: block; }
+.side { background: #fff; border-radius: 8px; box-shadow: var(--shadow); padding: 16px 0; align-self: start; }
+.side h2 { font-size: 13px; font-weight: 800; letter-spacing: 1.2px; color: var(--title); padding: 0 20px 10px; text-transform: uppercase; }
+ol { list-style: none; } li { display: flex; gap: 12px; align-items: baseline; padding: 9px 20px; cursor: pointer; border-left: 4px solid transparent; font-size: 15px; }
+li:hover { background: var(--bg); } li.cur { background: var(--tint); border-left-color: var(--red); font-weight: 700; color: var(--navy); }
+li b { color: var(--red); width: 20px; } li span { flex: 1; } li em { font-style: normal; color: var(--muted); font-size: 13px; }
+.about { font-size: 14px; color: var(--muted); padding: 14px 20px 0; border-top: 1px solid var(--border); margin-top: 10px; line-height: 1.5; }
+footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--navy); color: #fff; font-size: 14px; padding: 12px 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+footer b { color: #ffd76a; }
+@media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } header img.g { margin-left: 0; } }
+</style></head><body>
+<header><img class="s" src="source/assets/st-jude-global-logo.png" alt="St. Jude Global">
+<div><h1>Registering a patient</h1><p>SJCARES Registry on DHIS2 &middot; for registry staff at hospitals using the DHIS2 version of SJCARES</p></div></header>
+<div class="wrap">
+  <div><video id="v" controls preload="metadata" src="SJCARES-DHIS2-Registering-a-Patient.mp4"><track kind="captions" src="SJCARES-DHIS2-Registering-a-Patient.vtt" srclang="en" label="English" default></video></div>
+  <div class="side"><h2>Chapters &middot; click to jump</h2><ol id="ch"><li data-t="0.00"><b>1</b><span>Welcome</span><em>0:00</em></li><li data-t="14.68"><b>2</b><span>What the registry collects, and when</span><em>0:14</em></li><li data-t="47.28"><b>3</b><span>Log in: the registry opens straight away</span><em>0:47</em></li><li data-t="74.96"><b>4</b><span>Search first, so no child is registered twice</span><em>1:14</em></li><li data-t="96.16"><b>5</b><span>Register the patient</span><em>1:36</em></li><li data-t="127.80"><b>6</b><span>The patient&#x27;s dashboard</span><em>2:07</em></li><li data-t="146.84"><b>7</b><span>Diagnosis</span><em>2:26</em></li><li data-t="181.36"><b>8</b><span>Staging, with the Toronto guidelines</span><em>3:01</em></li><li data-t="203.92"><b>9</b><span>Treatment</span><em>3:23</em></li><li data-t="226.44"><b>10</b><span>Follow-Up, once a year</span><em>3:46</em></li><li data-t="256.08"><b>11</b><span>Checks, saving and completing</span><em>4:16</em></li><li data-t="281.44"><b>12</b><span>See your hospital&#x27;s numbers</span><em>4:41</em></li><li data-t="298.52"><b>13</b><span>Questions</span><em>4:58</em></li></ol>
+  <div class="about">Captions can be switched on or off in the player. The MP4 file also carries these chapters for QuickTime, VLC and IINA.<br><br>
+  Developed by <b>Nickhill Bhakta</b>, St. Jude Global. Questions? Talk to Nickhill Bhakta.</div></div>
+</div>
+<footer><span><b>SJCARES</b> &nbsp;Hospital-based childhood cancer registry</span><span>St. Jude Global &middot; St. Jude Children's Research Hospital</span></footer>
+<script>
+const v = document.getElementById('v'), items = [...document.querySelectorAll('#ch li')], starts = [0.0, 14.68, 47.28, 74.96, 96.16, 127.8, 146.83999999999997, 181.35999999999999, 203.92, 226.44, 256.08, 281.43999999999994, 298.5199999999999];
+items.forEach(li => li.onclick = () => { v.currentTime = +li.dataset.t + 0.05; v.play(); });
+v.addEventListener('timeupdate', () => {
+  let k = 0; starts.forEach((s, i) => { if (v.currentTime >= s) k = i; });
+  items.forEach((li, i) => li.classList.toggle('cur', i === k));
+});
+const h = location.hash.match(/^#ch(\d+)$/); if (h && items[+h[1] - 1]) v.addEventListener('loadedmetadata', () => { v.currentTime = +items[+h[1] - 1].dataset.t; }, { once: true });
+</script></body></html>

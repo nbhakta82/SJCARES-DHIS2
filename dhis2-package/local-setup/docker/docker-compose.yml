@@ -1,0 +1,35 @@
+# A DHIS2 2.43.3 test server with Docker (Windows, Mac or Linux). For trying the registry and for training only:
+# it uses simple passwords and listens only on this computer. Not for real patients.
+#
+#   docker compose up -d        start (first time: downloads about 1 GB, then 2 to 5 minutes to start)
+#   docker compose down         stop (the data are kept in the "db-data" volume)
+#   docker compose down -v      stop and delete everything
+#
+# Then: python3 ../load_sjcares.py --demo-hospital --analytics   (DHIS2 at http://localhost:8080, admin / district)
+name: sjcares-dhis2
+services:
+  db:
+    image: ghcr.io/baosystems/postgis:16-3.5        # PostgreSQL 16 with PostGIS, for Intel and Apple/ARM computers
+    environment:
+      POSTGRES_USER: dhis
+      POSTGRES_PASSWORD: dhis
+      POSTGRES_DB: dhis2
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dhis -d dhis2"]
+      interval: 5s
+      retries: 30
+  web:
+    image: dhis2/core:2.43.3                        # the official DHIS2 image
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./dhis.conf:/opt/dhis2/dhis.conf:ro
+    environment:
+      JAVA_OPTS: "-Xms1500m -Xmx4000m"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  db-data:

@@ -1,0 +1,352 @@
+﻿REDCap variable,REDCap form,REDCap type,DHIS2 object,DHIS2 UID,DHIS2 code,Label,Value type,Where / notes
+subjid,essential_information,text,trackedEntityAttribute,XsAYipLuBH8,SJC_SUBJID,SJCARES ID,TEXT,Enrollment
+version,essential_information,checkbox,(not a separate object),,,,,instrument version stamp - not needed
+date_created,essential_information,text,(not a separate object),,,,,replaced by the enrollment date (Day 0)
+site_id,essential_information,text,(not a separate object),,,,,replaced by the DHIS2 organisation unit
+fname,essential_information,text,trackedEntityAttribute,ZdXzl0TcmWT,SJC_FNAME,First Name,TEXT,Enrollment
+lname,essential_information,text,trackedEntityAttribute,tPLmONVZtzy,SJC_LNAME,Last Name,TEXT,Enrollment
+aname,essential_information,text,trackedEntityAttribute,ZPlTDjXuWna,SJC_ANAME,Middle Name or Alternative Family Name,TEXT,Enrollment
+dob,essential_information,text,trackedEntityAttribute,UpOFDl55zwg,SJC_DOB,Date of Birth,DATE,Enrollment
+sex,essential_information,radio,trackedEntityAttribute,NL5z36tsQII,SJC_SEX,Gender,TEXT,Enrollment | option set: SJC Gender
+natid,demographics,text,trackedEntityAttribute,bQlUqJHuUYg,SJC_NATID,National ID Number,TEXT,Enrollment
+natidna,demographics,radio,trackedEntityAttribute,ycCu3n1a54z,SJC_NATIDNA,National ID not applicable,TRUE_ONLY,Enrollment
+refid,demographics,text,trackedEntityAttribute,IQNVx19RUgA,SJC_REFID,Medical Record Number,TEXT,Enrollment
+add1,demographics,text,trackedEntityAttribute,xkUP8xdFuDU,SJC_ADD1,Address Line 1,TEXT,Enrollment
+add2,demographics,text,trackedEntityAttribute,ymTJd8L5Iqx,SJC_ADD2,Address Line 2,TEXT,Enrollment
+add3,demographics,text,trackedEntityAttribute,zDOZCu8JTbP,SJC_ADD3,Address Line 3,TEXT,Enrollment
+add4,demographics,text,trackedEntityAttribute,pMLnn7zLeYr,SJC_ADD4,Address Line 4,TEXT,Enrollment
+dmcity,demographics,text,trackedEntityAttribute,Qa9ZXE4LM8K,SJC_DMCITY,City,TEXT,Enrollment
+dmstate,demographics,text,trackedEntityAttribute,SCKliWYJ5Zn,SJC_DMSTATE,State/Province,TEXT,Enrollment
+dmcntry,demographics,dropdown,trackedEntityAttribute,B7r08cVPqH4,SJC_DMCNTRY,Country,TEXT,Enrollment | option set: SJC Country (ISO 3166 alpha-3)
+region,demographics,text,trackedEntityAttribute,NoqfgEd5gNM,SJC_REGION,Region,TEXT,Enrollment
+race,demographics,dropdown,trackedEntityAttribute,yUTxxv2snSe,SJC_RACE,Race,TEXT,Enrollment | option set: SJC Race
+ethnic,demographics,dropdown,trackedEntityAttribute,K14L3Kq9Frd,SJC_ETHNIC,Ethnicity,TEXT,Enrollment | option set: SJC Ethnicity
+dmcare_na,demographics,radio,trackedEntityAttribute,VjI2j017nPJ,SJC_DMCARE_NA,Do you know the name of the Parent/Primary Caregiver?,TEXT,Enrollment | option set: SJC dmcare_na - Do you know the name of the Parent/Primary Caregiver?
+dmcare,demographics,text,trackedEntityAttribute,PUB4zjt6jHE,SJC_DMCARE,Parent/Primary Caregiver's Name,TEXT,Enrollment
+dmparedu,demographics,radio,trackedEntityAttribute,QQJKLMDs0Fz,SJC_DMPAREDU,"Highest Education, Parent/Primary Caregiver",TEXT,"Enrollment | option set: SJC dmparedu - Highest Education, Parent/Primary Caregiver"
+dmphn,demographics,text,trackedEntityAttribute,Xc5gOJBNdC9,SJC_DMPHN,Best Phone Number to Contact Patient/Caregiver,TEXT,Enrollment
+dmphn2,demographics,text,trackedEntityAttribute,YMBhdcyn1B7,SJC_DMPHN2,Second Patient/Caregiver Phone Number,TEXT,Enrollment
+dmphn_na,demographics,radio,trackedEntityAttribute,QrwwsrWSwRu,SJC_DMPHN_NA,Phone Number Not Applicable,TRUE_ONLY,Enrollment
+dmeml,demographics,text,trackedEntityAttribute,SdpabnQSqfo,SJC_DMEML,Patient/Caregiver E-Mail Address,EMAIL,Enrollment
+dmeml2,demographics,text,trackedEntityAttribute,vTA7aw51BRj,SJC_DMEML2,Second Patient/Caregiver E-Mail Address,EMAIL,Enrollment
+dmeml_na,demographics,radio,trackedEntityAttribute,T0B3X3l8EZA,SJC_DMEML_NA,Email Not Applicable,TRUE_ONLY,Enrollment
+diagidat,diagnosis,text,dataElement,UWd0CcGyJfA,SJC_DIAGIDAT,Date of Initial Onset of Cancer-Related Symptoms,DATE,02 Diagnosis
+diagfdat,diagnosis,text,dataElement,DDzUI5NXaSq,SJC_DIAGFDAT,Date of First Medical Assessment for Cancer Associated Symptoms,DATE,02 Diagnosis
+diagconf,diagnosis,radio,dataElement,zQdbEPVpiKT,SJC_DIAGCONF,Does patient have a confirmed cancer diagnosis,TEXT,02 Diagnosis | option set: SJC Yes / No
+diaguncf,diagnosis,text,dataElement,vpziKvqWAiO,SJC_DIAGUNCF,What is the patient's non-cancer diagnosis?,TEXT,02 Diagnosis
+diagdat,diagnosis,text,dataElement,E9QXhSafryN,SJC_DIAGDAT,Date of Diagnosis,DATE,02 Diagnosis
+age,diagnosis,calc,(not a separate object),,,,,see SJC_AGE (assigned by program rule)
+diagmeth,diagnosis,dropdown,dataElement,sCoyF0oc2pg,SJC_DIAGMETH,Best Method of Diagnosis Used,TEXT,02 Diagnosis | option set: SJC diagmeth - Best Method of Diagnosis Used
+diagtop,diagnosis,dropdown,dataElement,GdN8AzojsPI,SJC_DIAGTOP,Topography / Site,TEXT,02 Diagnosis | option set: SJC ICD-O-3 Topography
+diagmorp,diagnosis,dropdown,dataElement,aGP8BKxB4G2,SJC_DIAGMORP,Morphology: Type & Behavior Code,TEXT,02 Diagnosis | option set: SJC ICD-O-3 Morphology and behaviour
+diagiecc,diagnosis,text,(not a separate object),,,,,see SJC_DIAGIECC (assigned by program rules)
+tumlat,diagnosis,radio,dataElement,sscy5ie7m8U,SJC_TUMLAT,Laterality of Primary Site,TEXT,02 Diagnosis | option set: SJC tumlat - Laterality of Primary Site
+diaghv,diagnosis,radio,dataElement,VD2CfDz4dP2,SJC_DIAGHV,Is the patient HIV positive,TEXT,02 Diagnosis | option set: SJC diaghv - Is the patient HIV positive
+diaghvda,diagnosis,text,dataElement,NZi8uVT9ad3,SJC_DIAGHVDA,Date of HIV+ test,DATE,02 Diagnosis
+diagsrc,diagnosis,radio,dataElement,zjR49VSkxP7,SJC_DIAGSRC,Referral Source,TEXT,02 Diagnosis | option set: SJC diagsrc - Referral Source
+diagsrc2,diagnosis,radio,dataElement,I46sokBr36H,SJC_DIAGSRC2,Referral Source - Outside Hospital/Clinic,TEXT,02 Diagnosis | option set: SJC diagsrc2 - Referral Source - Outside Hospital/Clinic
+diagsrco,diagnosis,text,dataElement,bivnfUavj5L,SJC_DIAGSRCO,"Other Hospital Source, Specify",TEXT,02 Diagnosis
+coc_r,diagnosis,radio,dataElement,rxwtJDU7ehh,SJC_COC_R,Class of Case,TEXT,02 Diagnosis | option set: SJC coc_r - Class of Case
+coc_o,diagnosis,radio,dataElement,z3S9YeMLDr2,SJC_COC_O,Class of Case,TEXT,02 Diagnosis | option set: SJC coc_o - Class of Case
+diagname,diagnosis,text,dataElement,wq3CCcxRLLC,SJC_DIAGNAME,Place of Diagnosis - Name,TEXT,02 Diagnosis
+stctry2,diagnosis,dropdown,dataElement,UDeqXNYF4on,SJC_STCTRY2,Place of Diagnosis - Country,TEXT,02 Diagnosis | option set: SJC Country (ISO 3166 alpha-3)
+stcity,diagnosis,text,dataElement,TIp43PmPtVC,SJC_STCITY,Place of Diagnosis - City,TEXT,02 Diagnosis
+state1,diagnosis,text,dataElement,JfEK8b2LHrz,SJC_STATE1,Place of Diagnosis - State/Province,TEXT,02 Diagnosis
+stregion,diagnosis,text,dataElement,EJII8uzO3DV,SJC_STREGION,Place of Diagnosis - Region,TEXT,02 Diagnosis
+diagadd1,diagnosis,text,dataElement,B9CCS1d6PPP,SJC_DIAGADD1,Place of Diagnosis - Address Line 1,TEXT,02 Diagnosis
+add21,diagnosis,text,dataElement,WLUxWVMYDyH,SJC_ADD21,Place of Diagnosis - Address Line 2,TEXT,02 Diagnosis
+etgiecc,stage,text,(not a separate object),,,,,see SJC_DIAGIECC (copied into Staging by program rule)
+stgcnsyn,stage,radio,dataElement,B69pSvvcUxQ,SJC_STGCNSYN,Is there central nervous system involvement?,TEXT,03 Staging | option set: SJC stgcnsyn - Is there central nervous system involvement?
+stglocmt_n,stage,radio,dataElement,YIIBFE947qM,SJC_STGLOCMT_N,Toronto Tier 1,TEXT,03 Staging | option set: SJC stglocmt_n - Toronto Tier 1
+stglocmt_y,stage,radio,dataElement,NNKCRIYKJib,SJC_STGLOCMT_Y,Toronto Tier 1,TEXT,03 Staging | option set: SJC stglocmt_y - Toronto Tier 1
+stglocmt_u,stage,radio,dataElement,ceLVtR7FbFS,SJC_STGLOCMT_U,Toronto Tier 1,TEXT,03 Staging | option set: SJC stglocmt_u - Toronto Tier 1
+stgwbc,stage,text,dataElement,rFRo4pDNXFz,SJC_STGWBC,What is the patients peripheral white blood cell count (as measured by patients peripheral blood sample) at diagnosis? (microliters),NUMBER,03 Staging
+stgchk,stage,radio,dataElement,YQcGqC5sbuW,SJC_STGCHK,Peripheral white blood cell count not reported,TRUE_ONLY,03 Staging
+stglocmt_2a,stage,radio,dataElement,EhAqKQemFz7,SJC_STGLOCMT_2A,Toronto Tier 1,TEXT,03 Staging | option set: SJC stglocmt_2a - Toronto Tier 1
+stgdes,stage,radio,dataElement,QP2h3bPKNaj,SJC_STGDES,Symptoms,TEXT,03 Staging | option set: SJC stgdes - Symptoms
+stgdes_2___1,stage,checkbox option,dataElement,jACEz7tj7f2,SJC_STGDES_2___1,E - Involvement of a single extranodal site that is contiguous or proximal to the known nodal site,TRUE_ONLY,03 Staging
+stgdes_2___2,stage,checkbox option,dataElement,x1Z0Dw9PqGv,SJC_STGDES_2___2,S - Splenic involvement,TRUE_ONLY,03 Staging
+stgdes_2___3,stage,checkbox option,dataElement,Pm1TOLDmK6L,SJC_STGDES_2___3,Bulky,TRUE_ONLY,03 Staging
+stglocmt_2n,stage,dropdown,dataElement,qdgu0nTyS2F,SJC_STGLOCMT_2N,Toronto Tier 1,TEXT,03 Staging | option set: SJC stglocmt_2n - Toronto Tier 1
+stg_2nl,stage,radio,dataElement,xv41rSSodD4,SJC_STG_2NL,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_2nl - Toronto Tier 2
+stg_2na,stage,radio,dataElement,BD6a2p2U875,SJC_STG_2NA,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_2na - Toronto Tier 2
+stg_2nu,stage,radio,dataElement,CxSPTA6TnSu,SJC_STG_2NU,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_2nu - Toronto Tier 2
+stglocmt_3ac,stage,dropdown,dataElement,S4Dvym1FLGQ,SJC_STGLOCMT_3AC,Toronto Tier 1,TEXT,03 Staging | option set: SJC stglocmt_3ac - Toronto Tier 1
+stg_3acl,stage,radio,dataElement,fjxNk1peupf,SJC_STG_3ACL,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_3acl - Toronto Tier 2
+stg_3acm,stage,radio,dataElement,l8vASCK6LqU,SJC_STG_3ACM,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_3acm - Toronto Tier 2
+stg_3acu,stage,radio,dataElement,wkePxEFQfGz,SJC_STG_3ACU,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_3acu - Toronto Tier 2
+stg2_3,stage,dropdown,dataElement,KSmN2d7Ae9C,SJC_STG2_3,Toronto Tier 2+,TEXT,03 Staging | option set: SJC stg2_3 - Toronto Tier 2+
+stglocmt_4,stage,dropdown,dataElement,nYbPA5VmuLT,SJC_STGLOCMT_4,Toronto Tier 1,TEXT,03 Staging | option set: SJC stglocmt_4 - Toronto Tier 1
+stg_4l,stage,radio,dataElement,LFo1zxKCBhw,SJC_STG_4L,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_4l - Toronto Tier 2
+stg_4lr,stage,radio,dataElement,WHNCO1whOLs,SJC_STG_4LR,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_4lr - Toronto Tier 2
+stg_4m,stage,radio,dataElement,wYzn32qIB6H,SJC_STG_4M,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_4m - Toronto Tier 2
+stg_4ms,stage,radio,dataElement,Y3WUI76INx9,SJC_STG_4MS,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_4ms - Toronto Tier 2
+stg_4u,stage,radio,dataElement,w8T5YP0RSXP,SJC_STG_4U,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_4u - Toronto Tier 2
+stglocmt_5,stage,dropdown,dataElement,rcxLXef7DrX,SJC_STGLOCMT_5,Toronto Tier 1,TEXT,03 Staging | option set: SJC stglocmt_5 - Toronto Tier 1
+stg_5i,stage,radio,dataElement,uuz9l3Zaayu,SJC_STG_5I,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_5i - Toronto Tier 2
+stg_5o,stage,radio,dataElement,FWbjfMwcaAY,SJC_STG_5O,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_5o - Toronto Tier 2
+stg_5e,stage,radio,dataElement,B0Btz13iMv9,SJC_STG_5E,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_5e - Toronto Tier 2
+stg_5u,stage,radio,dataElement,aglInyhINM2,SJC_STG_5U,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_5u - Toronto Tier 2
+stg2_5,stage,radio,dataElement,J8EOBE4oCJb,SJC_STG2_5,Toronto Tier 2+,TEXT,03 Staging | option set: SJC stg2_5 - Toronto Tier 2+
+stgchemo,stage,radio,dataElement,hEiUlYdXF6A,SJC_STGCHEMO,Was chemotherapy received prior to surgery?,TEXT,03 Staging | option set: SJC Yes / No
+stglocmt,stage,dropdown,dataElement,CSGPNUVIlgP,SJC_STGLOCMT,Toronto Tier 1,TEXT,03 Staging | option set: SJC stglocmt - Toronto Tier 1
+stg2,stage,dropdown,dataElement,c0KzbObTjQ4,SJC_STG2,Toronto Tier 2+,TEXT,03 Staging | option set: SJC stg2 - Toronto Tier 2+
+stg_6yl,stage,radio,dataElement,FLpLoRstlro,SJC_STG_6YL,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_6yl - Toronto Tier 2
+stg_6ym,stage,radio,dataElement,p1U6xMpyaWM,SJC_STG_6YM,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_6ym - Toronto Tier 2
+stg_6yu,stage,radio,dataElement,OC13qDIOzyF,SJC_STG_6YU,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_6yu - Toronto Tier 2
+stg_6nl,stage,radio,dataElement,NBdQdOTf6M0,SJC_STG_6NL,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_6nl - Toronto Tier 2
+stg_6nu,stage,radio,dataElement,VdIbw7AMlZY,SJC_STG_6NU,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_6nu - Toronto Tier 2
+stg_6nm,stage,radio,dataElement,qdw5SUU4sQe,SJC_STG_6NM,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_6nm - Toronto Tier 2
+stg2_7al,stage,dropdown,dataElement,xSGMp0EatqN,SJC_STG2_7AL,Toronto Tier 2 (see above description),TEXT,03 Staging | option set: SJC stg2_7al - Toronto Tier 2 (see above description)
+stg2_7am,stage,dropdown,dataElement,clJIH8NpcbS,SJC_STG2_7AM,Toronto Tier 2 (see above description),TEXT,03 Staging | option set: SJC stg2_7am - Toronto Tier 2 (see above description)
+stg2_7au,stage,dropdown,dataElement,NHMwRCc3AmW,SJC_STG2_7AU,Toronto Tier 2 (see above description),TEXT,03 Staging | option set: SJC stg2_7au - Toronto Tier 2 (see above description)
+stg2_8l,stage,radio,dataElement,AiWxv8Hjcdk,SJC_STG2_8L,Toranto Tier 2+,TEXT,03 Staging | option set: SJC stg2_8l - Toranto Tier 2+
+stg2_8m,stage,radio,dataElement,jeBvAbe7bK7,SJC_STG2_8M,Toranto Tier 2+,TEXT,03 Staging | option set: SJC stg2_8m - Toranto Tier 2+
+stg2_8u,stage,radio,dataElement,EKDsHtqdWRD,SJC_STG2_8U,Toranto Tier 2+,TEXT,03 Staging | option set: SJC stg2_8u - Toranto Tier 2+
+stg_9l,stage,radio,dataElement,ArEePEh2aox,SJC_STG_9L,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_9l - Toronto Tier 2
+stg_9m,stage,radio,dataElement,Y099TVldJk6,SJC_STG_9M,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_9m - Toronto Tier 2
+stg_9u,stage,radio,dataElement,iKxBViovXk9,SJC_STG_9U,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_9u - Toronto Tier 2
+stg_10_to,stage,radio,dataElement,M3Qu4gqAovd,SJC_STG_10_TO,"Is the germ cell tumors, trophoblastic tumors, or neoplasms of gonads in reference to",TEXT,"03 Staging | option set: SJC stg_10_to - Is the germ cell tumors, trophoblastic tumors, or neoplasms of gonads in reference to"
+stglocmt_10,stage,dropdown,dataElement,ULtS3kvbwMN,SJC_STGLOCMT_10,Toronto Tier 1,TEXT,03 Staging | option set: SJC stglocmt_10 - Toronto Tier 1
+stg_10cd_lt,stage,radio,dataElement,i93G8c9sY8O,SJC_STG_10CD_LT,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_10cd_lt - Toronto Tier 2
+stg_10cd_rt,stage,radio,dataElement,aedGPFdCPMd,SJC_STG_10CD_RT,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_10cd_rt - Toronto Tier 2
+stg_10_mt,stage,radio,dataElement,ovb4fSHWLgJ,SJC_STG_10_MT,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_10_mt - Toronto Tier 2
+stg_10cd_ut,stage,radio,dataElement,qijmRpf0kYe,SJC_STG_10CD_UT,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_10cd_ut - Toronto Tier 2
+stg_10_lo,stage,radio,dataElement,He0at7ChMgo,SJC_STG_10_LO,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_10_lo - Toronto Tier 2
+stg_10_ro,stage,radio,dataElement,XgDc7Z12t8R,SJC_STG_10_RO,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_10_ro - Toronto Tier 2
+stg_10_mo,stage,radio,dataElement,K7tB4P6SwIw,SJC_STG_10_MO,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_10_mo - Toronto Tier 2
+stg_10_uo,stage,radio,dataElement,T8B3t7s4LuM,SJC_STG_10_UO,Toronto Tier 2,TEXT,03 Staging | option set: SJC stg_10_uo - Toronto Tier 2
+stgcomm,stage,notes,dataElement,Nrs58dop4hA,SJC_STGCOMM,Comments,LONG_TEXT,03 Staging
+exatidat,treatment,text,dataElement,TasWCkUhl7M,SJC_EXATIDAT,Date of Referral to Treatment Institution,DATE,04 Treatment
+exgah,treatment,radio,dataElement,LKNtMwACpTv,SJC_EXGAH,Treatment with curative intent given ENTIRELY at your site,TEXT,04 Treatment | option set: SJC exgah - Treatment with curative intent given ENTIRELY at your site
+exstdat,treatment,text,dataElement,QIJo7HOKVto,SJC_EXSTDAT,Date curative treatment started,DATE,04 Treatment
+exrsn,treatment,dropdown,dataElement,DjlSV9lOk7C,SJC_EXRSN,Reason Curative Treatment Not Given,TEXT,04 Treatment | option set: SJC exrsn - Reason Curative Treatment Not Given
+cntname,treatment,text,dataElement,SQJP7vJcQV5,SJC_CNTNAME,Name of Center,TEXT,04 Treatment
+dmcntry3,treatment,dropdown,dataElement,CZF6f2ISEAZ,SJC_DMCNTRY3,Center Country,TEXT,04 Treatment | option set: SJC Country (ISO 3166 alpha-3)
+add1_3,treatment,text,dataElement,zhKq0zcbDXB,SJC_ADD1_3,Center Address Line 1,TEXT,04 Treatment
+add2_3,treatment,text,dataElement,a1rtbgGgM9y,SJC_ADD2_3,Center Address Line 2,TEXT,04 Treatment
+dmcity3,treatment,text,dataElement,j9J49NDLZ27,SJC_DMCITY3,Center City,TEXT,04 Treatment
+dmstate3,treatment,text,dataElement,fharWGQrtmx,SJC_DMSTATE3,Center State/Province,TEXT,04 Treatment
+extpt,treatment,radio,dataElement,rIhjH9rT3V0,SJC_EXTPT,Palliative Therapies Delivered,TEXT,04 Treatment | option set: SJC extpt - Palliative Therapies Delivered
+exttpyn,treatment,radio,dataElement,IWwNbRSW5zR,SJC_EXTTPYN,Is the patient being treated on a therapeutic protocol,TEXT,04 Treatment | option set: SJC Yes / No
+extp,treatment,notes,dataElement,AYKtBzYqOEF,SJC_EXTP,Protocol Details or ID,LONG_TEXT,04 Treatment
+extxlbl___exchemyn,treatment,checkbox option,dataElement,qYsIcHtiPJV,SJC_EXTXLBL___EXCHEMYN,Chemotherapy,TRUE_ONLY,04 Treatment
+extxlbl___exradyn,treatment,checkbox option,dataElement,cjbKnUOndbu,SJC_EXTXLBL___EXRADYN,External Beam/Other Radiation,TRUE_ONLY,04 Treatment
+extxlbl___exsuryn,treatment,checkbox option,dataElement,irLikhGTrl2,SJC_EXTXLBL___EXSURYN,Cancer Tumor Directed Surgery,TRUE_ONLY,04 Treatment
+extxlbl___exhemyn,treatment,checkbox option,dataElement,sXuwNbiUfem,SJC_EXTXLBL___EXHEMYN,Hematopoietic Stem Cell Transplantation,TRUE_ONLY,04 Treatment
+extxlbl___exrstyn,treatment,checkbox option,dataElement,JomFrWq3PWa,SJC_EXTXLBL___EXRSTYN,Retinoblastoma-Specific Treatments,TRUE_ONLY,04 Treatment
+extxlbl___expsmyn,treatment,checkbox option,dataElement,jivROW1xA6q,SJC_EXTXLBL___EXPSMYN,Palliative Pain/Symptom Management,TRUE_ONLY,04 Treatment
+exchem___1,treatment,checkbox option,dataElement,NkoMrSCNaIa,SJC_EXCHEM___1,5-Flurouracil,TRUE_ONLY,04 Treatment
+exchem___2,treatment,checkbox option,dataElement,otMIJUsF8u8,SJC_EXCHEM___2,Allopurinol,TRUE_ONLY,04 Treatment
+exchem___3,treatment,checkbox option,dataElement,Wcva0DktVEd,SJC_EXCHEM___3,Arsenic Trioxide,TRUE_ONLY,04 Treatment
+exchem___4,treatment,checkbox option,dataElement,UVCGxl98rd0,SJC_EXCHEM___4,Asparaginase,TRUE_ONLY,04 Treatment
+exchem___5,treatment,checkbox option,dataElement,MqerKRIsTyl,SJC_EXCHEM___5,Bleomycin,TRUE_ONLY,04 Treatment
+exchem___6,treatment,checkbox option,dataElement,Xa7cflINpMm,SJC_EXCHEM___6,Carboplatin,TRUE_ONLY,04 Treatment
+exchem___7,treatment,checkbox option,dataElement,wlxjLY8sH8z,SJC_EXCHEM___7,Carmustine,TRUE_ONLY,04 Treatment
+exchem___8,treatment,checkbox option,dataElement,HEpAAvhmUnt,SJC_EXCHEM___8,Cisplatin,TRUE_ONLY,04 Treatment
+exchem___9,treatment,checkbox option,dataElement,Vm0pp8tE6x9,SJC_EXCHEM___9,Cyclophosphamide,TRUE_ONLY,04 Treatment
+exchem___10,treatment,checkbox option,dataElement,VG30KhQ1u7g,SJC_EXCHEM___10,Cytarabine,TRUE_ONLY,04 Treatment
+exchem___11,treatment,checkbox option,dataElement,o8hPg4GQ8o3,SJC_EXCHEM___11,Dacarbazine,TRUE_ONLY,04 Treatment
+exchem___12,treatment,checkbox option,dataElement,rna2XPYbjuU,SJC_EXCHEM___12,Dactinomycin,TRUE_ONLY,04 Treatment
+exchem___13,treatment,checkbox option,dataElement,TkYfXyznAVl,SJC_EXCHEM___13,Daunorubicin,TRUE_ONLY,04 Treatment
+exchem___14,treatment,checkbox option,dataElement,tn8ad2BS2hW,SJC_EXCHEM___14,Dexamethasone,TRUE_ONLY,04 Treatment
+exchem___15,treatment,checkbox option,dataElement,t5CAOcyMUfq,SJC_EXCHEM___15,Dinutuximab (Anti-GD2 Antibody),TRUE_ONLY,04 Treatment
+exchem___16,treatment,checkbox option,dataElement,jNWlHKHeeZo,SJC_EXCHEM___16,Doxorubicin,TRUE_ONLY,04 Treatment
+exchem___17,treatment,checkbox option,dataElement,VFYrfUqQJ9S,SJC_EXCHEM___17,Etoposide,TRUE_ONLY,04 Treatment
+exchem___18,treatment,checkbox option,dataElement,R1iXNdM04F6,SJC_EXCHEM___18,Fludarabine,TRUE_ONLY,04 Treatment
+exchem___19,treatment,checkbox option,dataElement,Q7HxLgBzO1O,SJC_EXCHEM___19,G-CSF (or Filgrastim),TRUE_ONLY,04 Treatment
+exchem___20,treatment,checkbox option,dataElement,jxzTvpssBSR,SJC_EXCHEM___20,Gemcitabine,TRUE_ONLY,04 Treatment
+exchem___21,treatment,checkbox option,dataElement,javSeHFFA8l,SJC_EXCHEM___21,Idarubicin,TRUE_ONLY,04 Treatment
+exchem___22,treatment,checkbox option,dataElement,KIDJ8fPJO87,SJC_EXCHEM___22,Ifosfamide,TRUE_ONLY,04 Treatment
+exchem___23,treatment,checkbox option,dataElement,y19y9ZfZbi5,SJC_EXCHEM___23,Imatinib (or other Tyrosine Kinase Inhibitor),TRUE_ONLY,04 Treatment
+exchem___24,treatment,checkbox option,dataElement,C15i1dxKibp,SJC_EXCHEM___24,Leucovorin,TRUE_ONLY,04 Treatment
+exchem___25,treatment,checkbox option,dataElement,KTtjxRH20Uj,SJC_EXCHEM___25,Losmustine,TRUE_ONLY,04 Treatment
+exchem___26,treatment,checkbox option,dataElement,b1wmXcIkXu9,SJC_EXCHEM___26,Mechlorethamine,TRUE_ONLY,04 Treatment
+exchem___27,treatment,checkbox option,dataElement,XzUVjqqdyii,SJC_EXCHEM___27,Mercaptopurine,TRUE_ONLY,04 Treatment
+exchem___28,treatment,checkbox option,dataElement,OPMxzs0xxfo,SJC_EXCHEM___28,Mesna,TRUE_ONLY,04 Treatment
+exchem___29,treatment,checkbox option,dataElement,gjDVpdwDmvb,SJC_EXCHEM___29,Methotrexate,TRUE_ONLY,04 Treatment
+exchem___30,treatment,checkbox option,dataElement,J8TYE5bR18m,SJC_EXCHEM___30,Mitozantrone,TRUE_ONLY,04 Treatment
+exchem___31,treatment,checkbox option,dataElement,zrPOXpH5tiR,SJC_EXCHEM___31,Paclitaxel,TRUE_ONLY,04 Treatment
+exchem___32,treatment,checkbox option,dataElement,dzx2de6SazZ,SJC_EXCHEM___32,Predinisilone,TRUE_ONLY,04 Treatment
+exchem___33,treatment,checkbox option,dataElement,BlINdy9x6yk,SJC_EXCHEM___33,Procrabazine,TRUE_ONLY,04 Treatment
+exchem___34,treatment,checkbox option,dataElement,GqCjWmyrnYm,SJC_EXCHEM___34,Rituximab,TRUE_ONLY,04 Treatment
+exchem___35,treatment,checkbox option,dataElement,m3XK9R2qLbB,SJC_EXCHEM___35,Steroids,TRUE_ONLY,04 Treatment
+exchem___36,treatment,checkbox option,dataElement,ahnC0bWsIe6,SJC_EXCHEM___36,Temozolomide,TRUE_ONLY,04 Treatment
+exchem___37,treatment,checkbox option,dataElement,Wnx6V6LwlKn,SJC_EXCHEM___37,Thioguanine,TRUE_ONLY,04 Treatment
+exchem___38,treatment,checkbox option,dataElement,MGAWb5UI2R1,SJC_EXCHEM___38,Topotecan,TRUE_ONLY,04 Treatment
+exchem___39,treatment,checkbox option,dataElement,nZfeuCTIb0N,SJC_EXCHEM___39,Tretinoin (ATRA),TRUE_ONLY,04 Treatment
+exchem___40,treatment,checkbox option,dataElement,LXiGAseEN1o,SJC_EXCHEM___40,Vinblastine,TRUE_ONLY,04 Treatment
+exchem___41,treatment,checkbox option,dataElement,aNf8NU2cW4c,SJC_EXCHEM___41,Vincristine,TRUE_ONLY,04 Treatment
+exchem___42,treatment,checkbox option,dataElement,lmDvVRVG6hO,SJC_EXCHEM___42,Other,TRUE_ONLY,04 Treatment
+exchemo_oth,treatment,text,dataElement,hZa5nYYg3gB,SJC_EXCHEMO_OTH,Chemotherapy Other,TEXT,04 Treatment
+exrad___1,treatment,checkbox option,dataElement,Y2ZSAV8rnjz,SJC_EXRAD___1,Head,TRUE_ONLY,04 Treatment
+exrad___2,treatment,checkbox option,dataElement,GNwOh6NGQxl,SJC_EXRAD___2,Neck,TRUE_ONLY,04 Treatment
+exrad___3,treatment,checkbox option,dataElement,ilkb0UbrH4r,SJC_EXRAD___3,Chest,TRUE_ONLY,04 Treatment
+exrad___4,treatment,checkbox option,dataElement,zpXCgFQbgG1,SJC_EXRAD___4,Abdomen,TRUE_ONLY,04 Treatment
+exrad___5,treatment,checkbox option,dataElement,R8t0qCmMZZz,SJC_EXRAD___5,Pelvis,TRUE_ONLY,04 Treatment
+exrad___6,treatment,checkbox option,dataElement,eHKSu9gThCw,SJC_EXRAD___6,extremity,TRUE_ONLY,04 Treatment
+exrad___7,treatment,checkbox option,dataElement,gH6QfPXu8qu,SJC_EXRAD___7,Spine,TRUE_ONLY,04 Treatment
+exrad___8,treatment,checkbox option,dataElement,jniEuu0EFpX,SJC_EXRAD___8,Other,TRUE_ONLY,04 Treatment
+exhemyn___1,treatment,checkbox option,dataElement,rBDF2IQZsXo,SJC_EXHEMYN___1,Autologous stem cells,TRUE_ONLY,04 Treatment
+exhemyn___2,treatment,checkbox option,dataElement,qMQSmTfLWi4,SJC_EXHEMYN___2,Matched related stem cells,TRUE_ONLY,04 Treatment
+exhemyn___3,treatment,checkbox option,dataElement,etk5F30DsjC,SJC_EXHEMYN___3,Matched unrelated stem cells,TRUE_ONLY,04 Treatment
+exhemyn___4,treatment,checkbox option,dataElement,omtEVvTdxZF,SJC_EXHEMYN___4,Unmatched related stem cells,TRUE_ONLY,04 Treatment
+exsurgr___1,treatment,checkbox option,dataElement,lp3NCoR8kks,SJC_EXSURGR___1,Gross-total resection plus removal of adjacent structures,TRUE_ONLY,04 Treatment
+exsurgr___2,treatment,checkbox option,dataElement,WHuEgrSxEBo,SJC_EXSURGR___2,Gross-total resection but limited to a single topographical location,TRUE_ONLY,04 Treatment
+exsurgr___3,treatment,checkbox option,dataElement,nDyraa525RR,SJC_EXSURGR___3,Sub-total resection,TRUE_ONLY,04 Treatment
+exsurgr___4,treatment,checkbox option,dataElement,Pqywl8pKJOI,SJC_EXSURGR___4,Palliative surgery not directed at tumor,TRUE_ONLY,04 Treatment
+exrstyn___1,treatment,checkbox option,dataElement,O3Ut2hSBOV7,SJC_EXRSTYN___1,Laser,TRUE_ONLY,04 Treatment
+exrstyn___2,treatment,checkbox option,dataElement,xcCUY8Io7lN,SJC_EXRSTYN___2,Cryotherapy,TRUE_ONLY,04 Treatment
+exrstyn___3,treatment,checkbox option,dataElement,qaA7pYJ4ijN,SJC_EXRSTYN___3,Brachytherapy,TRUE_ONLY,04 Treatment
+exrstyn___4,treatment,checkbox option,dataElement,BdaTbgXhlW8,SJC_EXRSTYN___4,Intra-arterial,TRUE_ONLY,04 Treatment
+exrstyn___5,treatment,checkbox option,dataElement,iYOlChPggH7,SJC_EXRSTYN___5,Intraocular/Local Chemotherapy,TRUE_ONLY,04 Treatment
+expsmyn___1,treatment,checkbox option,dataElement,n6ZVDAWy6PV,SJC_EXPSMYN___1,Opiates,TRUE_ONLY,04 Treatment
+expsmyn___2,treatment,checkbox option,dataElement,V8XnU5NR39R,SJC_EXPSMYN___2,"Psychiatric Medications (i.e. antipsychotics, antidepressants, etc.)",TRUE_ONLY,04 Treatment
+expsmyn___3,treatment,checkbox option,dataElement,HSNSpNctyDd,SJC_EXPSMYN___3,Traditional Medicines,TRUE_ONLY,04 Treatment
+expsmyn___4,treatment,checkbox option,dataElement,WcfHI71l2uV,SJC_EXPSMYN___4,"Homeopathic/Alternative Therapies (i.e. acupuncture, massage therapy, etc.)",TRUE_ONLY,04 Treatment
+expsmyn___5,treatment,checkbox option,dataElement,CidnR83VaAl,SJC_EXPSMYN___5,Psychosocial Interventions,TRUE_ONLY,04 Treatment
+extxo___1,treatment,checkbox option,dataElement,NhbVb3HSEuR,SJC_EXTXO___1,Chemotherapy,TRUE_ONLY,04 Treatment
+extxo___2,treatment,checkbox option,dataElement,Vpbl64CFTe1,SJC_EXTXO___2,Radiation,TRUE_ONLY,04 Treatment
+extxo___3,treatment,checkbox option,dataElement,pNNNSsXcSES,SJC_EXTXO___3,Cancer tumor directed surgery,TRUE_ONLY,04 Treatment
+extxo___4,treatment,checkbox option,dataElement,lOX8xbyNMMG,SJC_EXTXO___4,Hematopoietic stem cell transplant,TRUE_ONLY,04 Treatment
+extxo___5,treatment,checkbox option,dataElement,SsLRFtBUT2P,SJC_EXTXO___5,Palliative Pain/Symptom management specific treatment,TRUE_ONLY,04 Treatment
+extxo___6,treatment,checkbox option,dataElement,vCSwm4YOS1d,SJC_EXTXO___6,Retinoblastoma-specific treatment,TRUE_ONLY,04 Treatment
+extxo___99,treatment,checkbox option,dataElement,pFw6hPktm58,SJC_EXTXO___99,Unknown,TRUE_ONLY,04 Treatment
+fudate_v3,followup_3,text,(not a separate object),,,,,replaced by the event date of the Follow-Up stage
+furest_v3,followup_3,radio,dataElement,XtuOkQY10Oi,SJC_FUREST,Is the patient STILL in remission (no evidence of disease)?,TEXT,05 Follow-Up (annual) | option set: SJC Yes / No
+furemyn_v3,followup_3,radio,dataElement,ShRba1kM1E9,SJC_FUREMYN,Has the patient achieved known/confirmed remission (no evidence of disease) since diagnosis / the last follow-up?,TEXT,05 Follow-Up (annual) | option set: SJC Yes / No
+furemdat_v3,followup_3,text,dataElement,n2qd0Ndw2vx,SJC_FUREMDAT,Date of Remission,DATE,05 Follow-Up (annual)
+furelyn_v3,followup_3,radio,dataElement,Nn4OzJcErXq,SJC_FURELYN,Has the patient had a known/confirmed relapse / recurrence since remission?,TEXT,05 Follow-Up (annual) | option set: SJC Yes / No
+fureldat_v3,followup_3,text,dataElement,GGuScWVFnZN,SJC_FURELDAT,Date of Relapse or Recurrence,DATE,05 Follow-Up (annual)
+furemyn2_v3,followup_3,radio,dataElement,o3SWAasoro2,SJC_FUREMYN2,Has the patient achieved known/confirmed remission since relapse/recurrence?,TEXT,05 Follow-Up (annual) | option set: SJC Yes / No
+furemdat2_v3,followup_3,text,dataElement,Y0IKoaBG6mO,SJC_FUREMDAT2,Date of Remission,DATE,05 Follow-Up (annual)
+furelyn2_v3,followup_3,radio,dataElement,S4APkqudbxz,SJC_FURELYN2,Has the patient had a known/confirmed relapse/recurrence since remission?,TEXT,05 Follow-Up (annual) | option set: SJC Yes / No
+fureldat2_v3,followup_3,text,dataElement,ep9Mv9ieCRY,SJC_FURELDAT2,Date of Relapse or Recurrence,DATE,05 Follow-Up (annual)
+furemyn3_v3,followup_3,radio,(not a separate object),,,,,hidden in REDCap (@HIDDEN) - omitted
+furemdat3_v3,followup_3,text,(not a separate object),,,,,hidden in REDCap (@HIDDEN) - omitted
+fuppryn_v3,followup_3,radio,dataElement,EUZeac1JgSR,SJC_FUPPRYN,Has the patient received cancer-directed treatment ENTIRELY AT YOUR SITE since the last data entry?,TEXT,05 Follow-Up (annual) | option set: SJC fuppryn - Has the patient received cancer-directed treatment ENTIRELY AT YOUR SITE since the last data entry?
+futxrsn_v3,followup_3,dropdown,dataElement,oTbUhQvTKZJ,SJC_FUTXRSN,"Curative Treatment Not Given at Follow-Up, Reason",TEXT,"05 Follow-Up (annual) | option set: SJC futxrsn - Curative Treatment Not Given at Follow-Up, Reason"
+cntname2_v3,followup_3,text,dataElement,nrUNAOaXqG9,SJC_CNTNAME2,Name of Center,TEXT,05 Follow-Up (annual)
+dmcntry4_v3,followup_3,dropdown,dataElement,SjObRNH7Uyx,SJC_DMCNTRY4,Center Country,TEXT,05 Follow-Up (annual) | option set: SJC Country (ISO 3166 alpha-3)
+add1_4_v3,followup_3,text,dataElement,AgpCYyg71qT,SJC_ADD1_4,Center Address Line 1,TEXT,05 Follow-Up (annual)
+add2_4_v3,followup_3,text,dataElement,D84HY0lWNpr,SJC_ADD2_4,Center Address Line 2,TEXT,05 Follow-Up (annual)
+dmcity4_v3,followup_3,text,dataElement,pFD5wvyfSBF,SJC_DMCITY4,Center City,TEXT,05 Follow-Up (annual)
+dmstate4_v3,followup_3,text,dataElement,ctTDT7SlDjo,SJC_DMSTATE4,Center State/Province,TEXT,05 Follow-Up (annual)
+fupprtx_v3___fuctx,followup_3,checkbox option,dataElement,QnKezuMlT8c,SJC_FUPPRTX___FUCTX,Curative treatment given,TRUE_ONLY,05 Follow-Up (annual)
+fupprtx_v3___fuptx,followup_3,checkbox option,dataElement,LMYn5Rfhhnu,SJC_FUPPRTX___FUPTX,Palliative treatment given,TRUE_ONLY,05 Follow-Up (annual)
+futxo_v3___1,followup_3,checkbox option,dataElement,yo2AmlA6A2B,SJC_FUTXO___1,Chemotherapy,TRUE_ONLY,05 Follow-Up (annual)
+futxo_v3___2,followup_3,checkbox option,dataElement,X9Xw1LFm9Es,SJC_FUTXO___2,Radiation,TRUE_ONLY,05 Follow-Up (annual)
+futxo_v3___3,followup_3,checkbox option,dataElement,SKb6ZeYRO1q,SJC_FUTXO___3,Cancer tumor directed surgery,TRUE_ONLY,05 Follow-Up (annual)
+futxo_v3___4,followup_3,checkbox option,dataElement,jh5oES1bYov,SJC_FUTXO___4,Hematopoietic stem cell transplant,TRUE_ONLY,05 Follow-Up (annual)
+futxo_v3___5,followup_3,checkbox option,dataElement,I0K8878wCnj,SJC_FUTXO___5,Palliative Pain/Symptom management specific treatment,TRUE_ONLY,05 Follow-Up (annual)
+futxo_v3___6,followup_3,checkbox option,dataElement,XO3XewgnYyj,SJC_FUTXO___6,Retinoblastoma-specific treatment,TRUE_ONLY,05 Follow-Up (annual)
+futxo_v3___99,followup_3,checkbox option,dataElement,oxscjVJUZwI,SJC_FUTXO___99,Unknown,TRUE_ONLY,05 Follow-Up (annual)
+extpt2_v3,followup_3,radio,dataElement,xvkiVcPWWfh,SJC_EXTPT2,Palliative Therapies Delivered at Follow-Up,TEXT,05 Follow-Up (annual) | option set: SJC extpt2 - Palliative Therapies Delivered at Follow-Up
+exfulbl_v3___exchemyn,followup_3,checkbox option,dataElement,rEsBDb2Wmhh,SJC_EXFULBL___EXCHEMYN,Chemotherapy,TRUE_ONLY,05 Follow-Up (annual)
+exfulbl_v3___exradyn,followup_3,checkbox option,dataElement,iWnQ3cgSJpO,SJC_EXFULBL___EXRADYN,External Beam/Other Radiation,TRUE_ONLY,05 Follow-Up (annual)
+exfulbl_v3___exsuryn,followup_3,checkbox option,dataElement,XXlaXvqk5bC,SJC_EXFULBL___EXSURYN,Cancer Tumor Directed Surgery,TRUE_ONLY,05 Follow-Up (annual)
+exfulbl_v3___exhemyn,followup_3,checkbox option,dataElement,akHfUcdOHIb,SJC_EXFULBL___EXHEMYN,Hematopoietic Stem Cell Transplantation,TRUE_ONLY,05 Follow-Up (annual)
+exfulbl_v3___exrstyn,followup_3,checkbox option,dataElement,xPYOOvPlKfT,SJC_EXFULBL___EXRSTYN,Retinoblastoma-Specific Treatments,TRUE_ONLY,05 Follow-Up (annual)
+exfulbl_v3___expsmyn,followup_3,checkbox option,dataElement,cmEPrUBz9xy,SJC_EXFULBL___EXPSMYN,Palliative Pain/Symptom Management,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___1,followup_3,checkbox option,dataElement,xidLIZMnp9A,SJC_EXCHEM2___1,5-Flurouracil,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___2,followup_3,checkbox option,dataElement,QTW8e81tBjL,SJC_EXCHEM2___2,Allopurinol,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___3,followup_3,checkbox option,dataElement,jSjIQ8jJloj,SJC_EXCHEM2___3,Arsenic Trioxide,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___4,followup_3,checkbox option,dataElement,tIOBm6OL4Zf,SJC_EXCHEM2___4,Asparaginase,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___5,followup_3,checkbox option,dataElement,xy2zOFREgdf,SJC_EXCHEM2___5,Bleomycin,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___6,followup_3,checkbox option,dataElement,MO3enDEfwi4,SJC_EXCHEM2___6,Carboplatin,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___7,followup_3,checkbox option,dataElement,SEeDgYYJ8tx,SJC_EXCHEM2___7,Carmustine,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___8,followup_3,checkbox option,dataElement,s7XkXKWBTZ9,SJC_EXCHEM2___8,Cisplatin,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___9,followup_3,checkbox option,dataElement,FgmS6mtyJg1,SJC_EXCHEM2___9,Cyclophosphamide,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___10,followup_3,checkbox option,dataElement,Sukz7LfZz1R,SJC_EXCHEM2___10,Cytarabine,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___11,followup_3,checkbox option,dataElement,fi1zYHD8Fxs,SJC_EXCHEM2___11,Dacarbazine,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___12,followup_3,checkbox option,dataElement,FgN0Os7RpU6,SJC_EXCHEM2___12,Dactinomycin,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___13,followup_3,checkbox option,dataElement,iytxnaHGcBp,SJC_EXCHEM2___13,Daunorubicin,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___14,followup_3,checkbox option,dataElement,QIQsRpx8Cpu,SJC_EXCHEM2___14,Dexamethasone,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___15,followup_3,checkbox option,dataElement,NhS25G0mxhs,SJC_EXCHEM2___15,Dinutuximab (Anti-GD2 Antibody),TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___16,followup_3,checkbox option,dataElement,KEOYsOerXdF,SJC_EXCHEM2___16,Doxorubicin,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___17,followup_3,checkbox option,dataElement,fJRoItbRSzH,SJC_EXCHEM2___17,Etoposide,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___18,followup_3,checkbox option,dataElement,vO6szVyZE7K,SJC_EXCHEM2___18,Fludarabine,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___19,followup_3,checkbox option,dataElement,hlujBrgrWd9,SJC_EXCHEM2___19,G-CSF (or Filgrastim),TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___20,followup_3,checkbox option,dataElement,NG9AXaU8Q4w,SJC_EXCHEM2___20,Gemcitabine,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___21,followup_3,checkbox option,dataElement,Z9nnOErMud1,SJC_EXCHEM2___21,Idarubicin,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___22,followup_3,checkbox option,dataElement,AwidAEOhtqy,SJC_EXCHEM2___22,Ifosfamide,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___23,followup_3,checkbox option,dataElement,iJudR6M7ydD,SJC_EXCHEM2___23,Imatinib (or other Tyrosine Kinase Inhibitor),TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___24,followup_3,checkbox option,dataElement,eWYkjxh6eRS,SJC_EXCHEM2___24,Leucovorin,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___25,followup_3,checkbox option,dataElement,UCcrGGu8FFg,SJC_EXCHEM2___25,Losmustine,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___26,followup_3,checkbox option,dataElement,ZVex9z0NyvI,SJC_EXCHEM2___26,Mechlorethamine,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___27,followup_3,checkbox option,dataElement,PlslUIWiDL6,SJC_EXCHEM2___27,Mercaptopurine,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___28,followup_3,checkbox option,dataElement,cTd7SujgFpU,SJC_EXCHEM2___28,Mesna,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___29,followup_3,checkbox option,dataElement,H2ZqjuhOosf,SJC_EXCHEM2___29,Methotrexate,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___30,followup_3,checkbox option,dataElement,ENINJhtphYw,SJC_EXCHEM2___30,Mitozantrone,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___31,followup_3,checkbox option,dataElement,rgoUdjKlu7f,SJC_EXCHEM2___31,Paclitaxel,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___32,followup_3,checkbox option,dataElement,V3QDbmprjrE,SJC_EXCHEM2___32,Predinisilone,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___33,followup_3,checkbox option,dataElement,oteyRkB4BHr,SJC_EXCHEM2___33,Procrabazine,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___34,followup_3,checkbox option,dataElement,C5me1c4giHO,SJC_EXCHEM2___34,Rituximab,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___35,followup_3,checkbox option,dataElement,rOv2cZ0cwA4,SJC_EXCHEM2___35,Steroids,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___36,followup_3,checkbox option,dataElement,cFVqhMVtJNV,SJC_EXCHEM2___36,Temozolomide,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___37,followup_3,checkbox option,dataElement,DDKprh66RAC,SJC_EXCHEM2___37,Thioguanine,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___38,followup_3,checkbox option,dataElement,iZyHDUsEfjw,SJC_EXCHEM2___38,Topotecan,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___39,followup_3,checkbox option,dataElement,EF6s9o8CuXf,SJC_EXCHEM2___39,Tretinoin (ATRA),TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___40,followup_3,checkbox option,dataElement,OHrjJFHOjBs,SJC_EXCHEM2___40,Vinblastine,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___41,followup_3,checkbox option,dataElement,ntthaPOVaM1,SJC_EXCHEM2___41,Vincristine,TRUE_ONLY,05 Follow-Up (annual)
+exchem2_v3___42,followup_3,checkbox option,dataElement,RkwwiY1kvTS,SJC_EXCHEM2___42,Other,TRUE_ONLY,05 Follow-Up (annual)
+exochem2_v3,followup_3,text,dataElement,T5W75Qod9kH,SJC_EXOCHEM2,Chemotherapy Other,TEXT,05 Follow-Up (annual)
+exradyn2_v3___1,followup_3,checkbox option,dataElement,VNoHUKKo4iI,SJC_EXRADYN2___1,Head,TRUE_ONLY,05 Follow-Up (annual)
+exradyn2_v3___2,followup_3,checkbox option,dataElement,UtMVAoWrtyC,SJC_EXRADYN2___2,Neck,TRUE_ONLY,05 Follow-Up (annual)
+exradyn2_v3___3,followup_3,checkbox option,dataElement,gsVbRKREvUO,SJC_EXRADYN2___3,Chest,TRUE_ONLY,05 Follow-Up (annual)
+exradyn2_v3___4,followup_3,checkbox option,dataElement,D1PpJK5uMBC,SJC_EXRADYN2___4,Abdomen,TRUE_ONLY,05 Follow-Up (annual)
+exradyn2_v3___5,followup_3,checkbox option,dataElement,hKWDIfz4F6x,SJC_EXRADYN2___5,Pelvis,TRUE_ONLY,05 Follow-Up (annual)
+exradyn2_v3___6,followup_3,checkbox option,dataElement,nAsWsh6dkL4,SJC_EXRADYN2___6,Extremity,TRUE_ONLY,05 Follow-Up (annual)
+exradyn2_v3___7,followup_3,checkbox option,dataElement,y6GToyvCpG4,SJC_EXRADYN2___7,Spine,TRUE_ONLY,05 Follow-Up (annual)
+exradyn2_v3___8,followup_3,checkbox option,dataElement,OB1EyJBHAsj,SJC_EXRADYN2___8,Other,TRUE_ONLY,05 Follow-Up (annual)
+exsuryn2_v3___1,followup_3,checkbox option,dataElement,LHf0GMwHyYZ,SJC_EXSURYN2___1,Gross-total resection plus removal of adjacent structures,TRUE_ONLY,05 Follow-Up (annual)
+exsuryn2_v3___2,followup_3,checkbox option,dataElement,w3RGUA0FAQI,SJC_EXSURYN2___2,Gross-total resection but limited to a single topographical location,TRUE_ONLY,05 Follow-Up (annual)
+exsuryn2_v3___3,followup_3,checkbox option,dataElement,rkL7yontpgx,SJC_EXSURYN2___3,Sub-total resection,TRUE_ONLY,05 Follow-Up (annual)
+exsuryn2_v3___4,followup_3,checkbox option,dataElement,hCjHpO8Ejzn,SJC_EXSURYN2___4,Palliative surgery not directed at tumor,TRUE_ONLY,05 Follow-Up (annual)
+exhemyn2_v3___1,followup_3,checkbox option,dataElement,OmljiM4waTb,SJC_EXHEMYN2___1,Autologous,TRUE_ONLY,05 Follow-Up (annual)
+exhemyn2_v3___2,followup_3,checkbox option,dataElement,zL87dpMJNNf,SJC_EXHEMYN2___2,Matched related stem cell,TRUE_ONLY,05 Follow-Up (annual)
+exhemyn2_v3___3,followup_3,checkbox option,dataElement,GO1A6pS6iZi,SJC_EXHEMYN2___3,Match unrelated stem cell,TRUE_ONLY,05 Follow-Up (annual)
+exhemyn2_v3___4,followup_3,checkbox option,dataElement,yeDKo27t4qW,SJC_EXHEMYN2___4,Unmatched related stem cell,TRUE_ONLY,05 Follow-Up (annual)
+exrstyn2_v3___1,followup_3,checkbox option,dataElement,BRpoENvckOJ,SJC_EXRSTYN2___1,Laser,TRUE_ONLY,05 Follow-Up (annual)
+exrstyn2_v3___2,followup_3,checkbox option,dataElement,vBfCczAdBIz,SJC_EXRSTYN2___2,Cryotherapy,TRUE_ONLY,05 Follow-Up (annual)
+exrstyn2_v3___3,followup_3,checkbox option,dataElement,MBMyVcQdlFC,SJC_EXRSTYN2___3,Brachytherapy,TRUE_ONLY,05 Follow-Up (annual)
+exrstyn2_v3___4,followup_3,checkbox option,dataElement,Rqyjj3uSRjx,SJC_EXRSTYN2___4,Intra-arterial,TRUE_ONLY,05 Follow-Up (annual)
+exrstyn2_v3___5,followup_3,checkbox option,dataElement,a0gCoGrfivM,SJC_EXRSTYN2___5,Intraocular/Local Chemotherapy,TRUE_ONLY,05 Follow-Up (annual)
+expsmyn2_v3___1,followup_3,checkbox option,dataElement,WGQJ9ejT0ta,SJC_EXPSMYN2___1,Opiates,TRUE_ONLY,05 Follow-Up (annual)
+expsmyn2_v3___2,followup_3,checkbox option,dataElement,ZKUysNlflks,SJC_EXPSMYN2___2,"Psychiatric Medications (i.e. antipsychotics, antidepressands, etc)",TRUE_ONLY,05 Follow-Up (annual)
+expsmyn2_v3___3,followup_3,checkbox option,dataElement,OElRb0KjXqU,SJC_EXPSMYN2___3,Traditional Medicines,TRUE_ONLY,05 Follow-Up (annual)
+expsmyn2_v3___4,followup_3,checkbox option,dataElement,KkhKwfo2uhX,SJC_EXPSMYN2___4,"Homeopathic/Alternative Therapies (accupuncture, massage therapy, etc)",TRUE_ONLY,05 Follow-Up (annual)
+expsmyn2_v3___5,followup_3,checkbox option,dataElement,svyjbhjdD4i,SJC_EXPSMYN2___5,Psychological Interventions,TRUE_ONLY,05 Follow-Up (annual)
+fulka_v3,followup_3,radio,dataElement,PQtPnOcizvv,SJC_FULKA,Last Known Vital Status,TEXT,05 Follow-Up (annual) | option set: SJC fulka - Last Known Vital Status
+fudthdat_v3,followup_3,text,dataElement,jRn1y5MITBs,SJC_FUDTHDAT,Date of Death,DATE,05 Follow-Up (annual)
+fudat_v3,followup_3,text,dataElement,IqBY3Iq3EWd,SJC_FUDAT,Date of Last Follow-Up,DATE,05 Follow-Up (annual)
+fumeth_v3,followup_3,radio,dataElement,cqsv3HjmKdW,SJC_FUMETH,Vital Status Source or Method of Contact,TEXT,05 Follow-Up (annual) | option set: SJC fumeth - Vital Status Source or Method of Contact
+fumetoth_v3,followup_3,text,dataElement,fAWhHO7kpNh,SJC_FUMETOTH,Other Please Specify,TEXT,05 Follow-Up (annual)
+fucodp_v3,followup_3,dropdown,dataElement,JFR6LcxwYaP,SJC_FUCODP,Cause of Death Primary,TEXT,05 Follow-Up (annual) | option set: SJC Cause of death
+codpoth_v3,followup_3,text,dataElement,feNvzp4hwga,SJC_CODPOTH,Primary Specify,TEXT,05 Follow-Up (annual)
+fucods_v3,followup_3,dropdown,dataElement,EV8NRttPxx5,SJC_FUCODS,Cause of Death Secondary,TEXT,05 Follow-Up (annual) | option set: SJC Cause of death
+codsoth_v3,followup_3,text,dataElement,NP5awyymRMn,SJC_CODSOTH,Secondary Specify,TEXT,05 Follow-Up (annual)
+fucodt_v3,followup_3,dropdown,dataElement,vDFwasgrjk1,SJC_FUCODT,Cause of Death Tertiary,TEXT,05 Follow-Up (annual) | option set: SJC Cause of death
+codtoth_v3,followup_3,text,dataElement,lF4gXtJ6fE6,SJC_CODTOTH,Tertiary Specify,TEXT,05 Follow-Up (annual)
+fucodq_v3,followup_3,dropdown,dataElement,DQYoBS66sDs,SJC_FUCODQ,Cause of Death - Quarternary,TEXT,05 Follow-Up (annual) | option set: SJC Cause of death (quaternary list)
+codqoth_v3,followup_3,text,dataElement,vHyFPb0hN3f,SJC_CODQOTH,Quarternary Specify,TEXT,05 Follow-Up (annual)
+stctry_v3,followup_3,dropdown,dataElement,GeDEji0hVCr,SJC_STCTRY,Place of Death - Country,TEXT,05 Follow-Up (annual) | option set: SJC Country (ISO 3166 alpha-3)
+fupodl_v3,followup_3,radio,dataElement,huxaXYQwpcb,SJC_FUPODL,Place of Death - Location,TEXT,05 Follow-Up (annual) | option set: SJC fupodl - Place of Death - Location
+fucnt_v3,followup_3,radio,dataElement,rKpu6FsdyfI,SJC_FUCNT,Does the patient's contact information need to be updated?,TEXT,05 Follow-Up (annual) | option set: SJC Yes / No
+fucnty_v3___fuadd,followup_3,checkbox option,dataElement,BfagW5uydDa,SJC_FUCNTY___FUADD,Address,TRUE_ONLY,05 Follow-Up (annual)
+fucnty_v3___fuphone,followup_3,checkbox option,dataElement,p9s8JniFpj0,SJC_FUCNTY___FUPHONE,Phone,TRUE_ONLY,05 Follow-Up (annual)
+fucnty_v3___fueml,followup_3,checkbox option,dataElement,dQGncmd7EiZ,SJC_FUCNTY___FUEML,Email,TRUE_ONLY,05 Follow-Up (annual)
+add1_2_v3,followup_3,text,dataElement,rhj7hLdaupH,SJC_ADD1_2,Address Line 1,TEXT,05 Follow-Up (annual)
+add2_2_v3,followup_3,text,dataElement,BoftrKhV3Fe,SJC_ADD2_2,Address Line 2,TEXT,05 Follow-Up (annual)
+add3_2_v3,followup_3,text,dataElement,BJysIPwOyn3,SJC_ADD3_2,Address Line 3,TEXT,05 Follow-Up (annual)
+add4_2_v3,followup_3,text,dataElement,Hu3EuZGfx0O,SJC_ADD4_2,Address Line 4,TEXT,05 Follow-Up (annual)
+dmcity2_v3,followup_3,text,dataElement,u0uDxuxinl5,SJC_DMCITY2,City,TEXT,05 Follow-Up (annual)
+dmstate2_v3,followup_3,text,dataElement,nYSF4EvCKUD,SJC_DMSTATE2,State/Province,TEXT,05 Follow-Up (annual)
+dmregion2_v3_v3,followup_3,text,dataElement,PYF5bZU9q1I,SJC_DMREGION2_V3,Region,TEXT,05 Follow-Up (annual)
+dmcntry2_v3,followup_3,dropdown,dataElement,xMOgGd9Rmfj,SJC_DMCNTRY2,Country,TEXT,05 Follow-Up (annual) | option set: SJC Country (ISO 3166 alpha-3)
+fuphone_v3,followup_3,text,dataElement,BF4hrsSSt3c,SJC_FUPHONE,Best phone number to Contact Patient/Caregiver,TEXT,05 Follow-Up (annual)
+dmeml_2_v3,followup_3,text,dataElement,JtTJ04eDnZH,SJC_DMEML_2,Best Email to contact Patient/Caregiver,EMAIL,05 Follow-Up (annual)
+fucomm_v3,followup_3,notes,dataElement,ol5z97wJUsP,SJC_FUCOMM,Comments - Follow-Up,LONG_TEXT,05 Follow-Up (annual)
+diagiecc,(derived),calc,dataElement,uD5yz3VvbJd,SJC_DIAGIECC,ICCC3 Extended Classification Code,TEXT,"Assigned automatically from ICD-O-3 morphology and topography. Source variables: diagiecc, etgiecc"
+age,(derived),calc,dataElement,N6UYojSEKSx,SJC_AGE,Age at Diagnosis (years),INTEGER_ZERO_OR_POSITIVE,Assigned automatically from Date of Birth and Date of Diagnosis. Source variable: age
+furemstat,(derived),calc,dataElement,ECzn84LnCIP,SJC_FUREMSTAT,Remission status at end of this follow-up (automatic),TEXT,Derived by program rule from the disease status answers; used to decide which disease status question the next annual follow-up asks (replaces the cross-event logic of the REDCap follow-up forms).

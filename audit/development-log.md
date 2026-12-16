@@ -1,0 +1,152 @@
+# Development log: SJCARES Registry on DHIS2
+
+A readable summary of the work, request by request. The prompts are quoted word for word; the full record is in
+[transcript.md](transcript.md). P-numbers refer to [prompts.md](prompts.md). Times are 15 December 2026, UTC.
+
+## Session 1 (15 December 2026)
+
+### T-01 · 18:39 · Build a DHIS2 copy of the registry (P-01, P-02)
+
+> I want to take the sjcares registry tool that I have developed, it is built in redcap and in trialmaster, and create a phenocopy of the same data collection tool with variables, data elements, forms and logic/checks all built in. […] Can you build a copy using DHIS2 of these that functions in the same way.
+
+> https://dhis2.org/ is the website with the new tool we are creating
+
+**Done**
+- Read the REDCap data dictionary (681 fields, 10 forms), the TrialMaster specification (edit checks) and the PDFs in
+  the folder; a helper agent read the St. Jude registry page (the user manual and dictionary PDFs could not be read online).
+- Designed the DHIS2 model: one Tracker program with registration; enrollment holds Essential Information and
+  Demographics; stages 02 Diagnosis, 03 Staging, 04 Treatment and a repeatable 05 Follow-Up (yearly).
+- Wrote `dhis2-package/build/generate_metadata.py`, which turns the REDCap dictionary into DHIS2 metadata: REDCap
+  branching logic is parsed and translated into program rules (hide, required-while-shown, assign, messages, errors on
+  complete); the ICD-O-3 morphology × topography logic and the ICCC-3 code assignment are carried over (a typo in the
+  original formula, IXc for IXe, was corrected); TrialMaster checks were added by hand.
+- Wrote `validate_package.py`: structure checks, and a simulation that runs the REDCap logic and the DHIS2 rules side
+  by side (204,400 evaluations, 0 differences; 30,000 ICCC pairs, 0 differences).
+
+**Decisions** (recorded in `dhis2-package/README.md`, "Deliberate differences"): checkbox options become yes-only
+fields; follow-up logic across years uses a derived remission status read from the previous event; identifiers are
+deterministic.
+
+### T-02 · 18:41 · Running DHIS2 on a Mac (P-03, P-04)
+
+> i also downloaded DHIS2 into the folder. I have a mac though so not sure how to run.
+
+> Yes, install
+
+**Done**
+- Installed a private DHIS2 2.43.3 test server in `~/dhis2-local` without administrator rights: Java 17 and
+  PostgreSQL with PostGIS from conda-forge (micromamba), Tomcat 11. Start and stop scripts written.
+- Imported the package (dry run, then import; 0 errors). Fixed what the import revealed: descriptions over 255
+  characters; Tomcat refusing `[ ]` in web addresses; fields required but hidden (now required only while shown,
+  90 rules).
+- Tested in the Capture app with a made-up patient: not-applicable ticks hide fields; ICCC "Ia" and age are computed
+  and overwrite wrong values; staging shows only the leukaemia section; follow-up remembers remission; completing
+  with required fields empty is blocked.
+
+**Known limit:** program rules run in the Capture app, not on direct API imports (documented in the README).
+
+### T-03 · 19:24 · Empty dashboard (P-05)
+
+> i opened the dashboard and it shows unititled dashboard and nothing in it
+
+**Done** — Added 22 program indicators, 8 charts and tables, and the dashboard "SJCARES Registry overview" to the
+package; built the analytics tables; checked the counts with the test patient.
+
+### T-04 · 19:27 · Tutorial and video (P-06 to P-11)
+
+> also i think i need a tutorial for how i would actually register a patient in DHIS
+
+> can you make a tutorial video? […] it would be good to keep it to 5 minutes though so summerize
+
+**Done** — Wrote `tutorial/registering-a-patient.md` with screenshots, and a first narrated video (system voice).
+The Brightcove video on the registry page could not be viewed.
+
+### T-05 · 19:38 · SHEENA look, logo, better voice, easier start (P-15 to P-17)
+
+> look at the SHEENA build. include the st jude logo in the video
+
+> lets also use a better voice. we did this with sheena
+
+> is there a way to have the capture be easier to navigate to when you log in?
+
+**Done**
+- Rebuilt the video the SHEENA way (`tutorial/source/`): scenes in HTML rendered at 1080p, the St. Jude Global logo on
+  the title card and every chapter, the Kokoro neural voice "af_heart" (runs on the computer), 13 chapters, captions,
+  a player page and a poster. 5:13 long.
+- New screen captures from the test server at double resolution, with highlight boxes placed from the page itself.
+  A practice record with a real-looking name was hidden from the patient list in the captures.
+- Set DHIS2's start page to Capture (`startModule = dhis-web-capture`); checked by logging in. Documented in the README
+  install steps and the tutorial.
+
+### T-06 · 19:56 · A website like SHEENA (P-18)
+
+> i want to create a website like SHEENA where I can send people to download the DHIS2 tool, keep it updated and also explain what it is. Also I want to link that with cure4kids materials […] I also want to have all the materials to train or explain how to download and setup locally on this page. i will host it on my github
+
+Later in the same request: "on the webpage lets have link outs to the SJCARES registry page i sent you and cure4kids
+as well"; "we can also link out to DHIS2 where relevant and the sjcares dashboard https://sjcaresregistry.stjude.org/";
+"you can use the sjcares registry logo from the website"; "try and modify the look and feel to ahybrid of sheena and
+sjcaresregistry.stjude.org"; and on the header, St. Jude's look of "the logo and then a small line and then a clean
+SJCARES registry".
+
+**Done**
+- Studied the SHEENA website and its automatic upload; a helper agent listed the Cure4Kids and training links on the
+  registry page; the SJCARES Registry Dashboard was rendered in a browser to take its look.
+- Local set-up kit (`dhis2-package/local-setup/`): Docker (official DHIS2 2.43.3 image), a Mac/Linux installer
+  without Docker, and `load_sjcares.py`, which installs or updates the registry on any DHIS2 server (dry run first;
+  keeps hospitals already assigned; sets Capture as the start page). Tested `load_sjcares.py` on the local server:
+  dry run and import OK (3,837 objects updated), test patients and hospital kept. The installer and Docker route were
+  checked for syntax only: not yet run end to end.
+- `Website/index.html`: what the registry is, screens, three ways in, set-up steps with copyable commands, the video
+  with chapters, Cure4Kids courses by role and the SJCARES documents, the change list, and links to this audit.
+  Links out to the SJCARES Registry page, the SJCARES Registry Dashboard, Cure4Kids, DHIS2, the DHIS2 documentation and
+  Academy. Checked in a browser at desktop and phone widths: every image, file and download loads.
+- `publish.json` for the automatic GitHub upload; the repository name is still to be chosen.
+
+### T-07 · 20:13 · Repository and audit (P-19 to P-21)
+
+> create a repo in the folder with an audit of all logs and prompts for transparency.
+
+**Done** — This folder (`audit/`) and the git repository. A search of the session logs for passwords was blocked by
+a safety check; instead the export removes anything that looks like a password, token or e-mail address as it writes.
+
+### T-08 · Website live, Transparency section removed
+
+> we can remove the transparency section from the website but keep in the git
+
+**Done** — Connected the upload to https://github.com/nbhakta82/SJCARES-DHIS2 (site: https://nbhakta82.github.io/SJCARES-DHIS2/).
+Removed the Transparency section and its menu link from the page. The audit stays in this repository and in the GitHub
+repository (`audit/`), just no longer linked from the website.
+
+### T-09 · A clearer set-up guide
+
+> for the website, the implementation instructions are a bit complex. Can you edit and make it look clear and clean with lay language and instructions. It may need to be a secondary webpage, not on the main page but a link from the main page that reads more like the instructions. I like the approach with local, server
+
+**Done** — New page `Website/setup.html`: two paths, "On your own computer" (to try and train) and "On your hospital's
+server" (for real patients), each as numbered steps in plain language: what you need, how to open a command window,
+one command per step with a Copy button, what you should see, how to stop and start again, and a help section for
+common problems. The home page now shows only the two paths, linking to the guide. Styles moved into
+`Website/site.css`, shared by both pages. Checked in a browser at desktop and phone widths.
+
+### T-10 · Testing the Mac set-up from scratch
+
+> Yes, test it
+
+**Done** — Ran the Mac installer (no Docker) from nothing in a separate test folder, on other ports so the running
+server was not touched: install, start, load the registry, log in with a browser, stop. The first runs found four
+problems, all fixed:
+
+1. The installer stopped at the database step every time (the line that makes the random database password was cut
+   off by the script's own safety setting). Fixed; every new user would have hit this.
+2. Tomcat's internal stop port (8005) was fixed, so a second copy, or any other Tomcat, made DHIS2 close itself at
+   start, and its stop script could have stopped the *other* server. Now a setting (`SHUTDOWN_PORT`), and the
+   installer first checks that all three ports are free and explains what to do if not.
+3. `load_sjcares.py` saved the start page with quote marks around it, so after logging in users reached an error page
+   instead of Capture. Fixed, and the start page on the existing local server was corrected too.
+4. The stop script stopped the database after 5 seconds while DHIS2 was still running, leaving it hanging. Now it asks
+   DHIS2 to stop, waits up to a minute, forces it if needed, then stops the database. Also: a folder given as a
+   relative name now works.
+
+Final clean run: install OK (download checked against the published SHA-256), DHIS2 2.43.3 up, 3,837 registry items
+created, login lands in Capture with Demo Children's Hospital and the SJCARES registry selected, stop leaves nothing
+running. The Docker route is still untested (no Docker on this Mac). The guide and README mention the port message
+and that stopping takes about a minute.

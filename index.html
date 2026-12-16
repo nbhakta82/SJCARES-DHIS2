@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SJCARES Registry on DHIS2 · A childhood cancer registry for every hospital</title>
+<meta name="description" content="The SJCARES hospital-based childhood cancer registry, ready to run in DHIS2: download the package, set up a test server, train your team with Cure4Kids and the tutorial video.">
+<link rel="stylesheet" href="tutorial/source/assets/tokens.css">
+<!-- Published at the top of the GitHub repository: every path is relative to the repository. dhis2-package/, tutorial/
+     and audit/ are copied there from OneDrive; downloads/ is made by the upload. See README.md in this folder. -->
+<link rel="stylesheet" href="site.css"></head><body>
+
+<header><div class="stripe"></div><div class="bar">
+  <a class="brand" href="#top"><img src="img/stjude-childrens-logo.png" alt="St. Jude Children's Research Hospital"><i></i><span class="word">SJCARES Registry</span></a>
+  <nav><a href="#what">What it is</a><a href="#start">Get started</a><a href="setup.html">Set-up guide</a><a href="#train">Train</a><a href="#learn">Learn</a><a href="#updates">Updates</a></nav>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+  <div>
+    <img class="logo" src="img/sjcares-registry-logo.png" alt="SJCARES Registry">
+    <p class="kick">Hospital-based childhood cancer registry</p>
+    <h1>The SJCARES Registry, ready to run in <em>DHIS2</em>.</h1>
+    <p class="sub">The questions, codes and checks of the <a href="https://global.stjude.org/en-us/tools/sj-cares-tools/registry.html">SJCARES Registry</a>,
+      packaged for <a href="https://dhis2.org/">DHIS2</a>, the free health information platform already used by ministries of health
+      and hospitals in more than 80 countries. Import one file, and your hospital can register children with cancer,
+      code the diagnosis in ICD-O-3, stage it with the Toronto guidelines, record the first treatment and follow every
+      child each year.</p>
+    <div class="btns">
+      <a class="btn primary" href="downloads/SJCARES-DHIS2-Package.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download the package</a>
+      <a class="btn" href="#train"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch the 5-minute tutorial</a>
+    </div>
+    <p class="meta pkgmeta">Draft 1.0 · for DHIS2 2.40 or later (built and tested on 2.43.3) · free.</p>
+  </div>
+  <img class="shot" src="screens/diagnosis.jpg" alt="The Diagnosis form in the DHIS2 Capture app, with the ICCC-3 code assigned automatically">
+</div></div>
+
+<div class="wrap">
+
+<section id="what">
+  <h2>What it is</h2><h3>One registry, four forms, yearly follow-up</h3>
+  <p class="lead">A DHIS2 Tracker program that works the same way as the SJCARES Registry: the same variables, answer lists,
+    skip logic and checks, built from the SJCARES REDCap data dictionary and the TrialMaster edit checks. It collects only
+    what matters, so busy hospitals can keep it up to date. Your hospital owns its data.</p>
+  <div class="tl">
+    <div class="card"><div class="when">Day 0</div><h4>Register</h4><p>Who the patient is: identifiers, demographics, the date first seen. The SJCARES ID is made for you.</p></div>
+    <div class="card"><div class="when">Within 3 months</div><h4>Diagnosis &amp; Staging</h4><p>ICD-O-3 topography and morphology; the ICCC-3 group and age are calculated; Toronto Tier 1 and 2 staging for that cancer only.</p></div>
+    <div class="card"><div class="when">When known</div><h4>Treatment</h4><p>Curative treatment at your site or the reason why not, including abandonment; the treatments given.</p></div>
+    <div class="card"><div class="when">Every 12 months</div><h4>Follow-Up</h4><p>Disease and vital status. The form remembers last year's remission status; death details appear only when needed.</p></div>
+  </div>
+  <div class="facts">
+    <div><b>314</b><span>data elements, with 83 answer lists (2,116 options)</span></div>
+    <div><b>368</b><span>program rules: skip logic, required fields, calculations and checks</span></div>
+    <div><b>0</b><span>differences from the REDCap logic in 204,400 simulated checks and 30,000 ICCC code pairs</span></div>
+    <div><b>1</b><span>starter dashboard: registrations, diagnoses, deaths, abandonment, cases by ICCC-3 group</span></div>
+  </div>
+  <p class="note"><b>How this relates to SJCARES.</b> St. Jude Global runs the <a href="https://global.stjude.org/en-us/tools/sj-cares-tools/registry.html">SJCARES Registry</a>
+    for hospitals in the St. Jude Global Alliance; you can see its <a href="https://sjcaresregistry.stjude.org/">registry dashboard</a>.
+    This DHIS2 version is for hospitals and countries that want the same registry on their own DHIS2 server. It is a draft:
+    read <a data-gh="dhis2-package/README.md" href="dhis2-package/README.md">what has and has not been tested</a> before entering real patients.</p>
+</section>
+
+<section id="screens">
+  <h2>What you see</h2><h3>The DHIS2 Capture app, with the registry built in</h3>
+  <div class="shots">
+    <figure><img src="screens/register.jpg" alt="Registering a new patient" loading="lazy"><figcaption><b>Register on Day 0</b>Required fields are marked; a ticked "not applicable" hides the field it replaces.</figcaption></figure>
+    <figure><img src="screens/diagnosis.jpg" alt="The Diagnosis form" loading="lazy"><figcaption><b>Diagnosis, coded as you type</b>Search the ICD-O-3 lists by code or word. Age and the ICCC-3 code are filled in for you, and wrong dates or sites are flagged at once.</figcaption></figure>
+    <figure><img src="screens/followup.jpg" alt="The Follow-Up form" loading="lazy"><figcaption><b>Follow-up that remembers</b>From the second year, a child in remission is simply asked: still in remission?</figcaption></figure>
+    <figure><img src="screens/regdash.jpg" alt="The registry dashboard" loading="lazy"><figcaption><b>Your hospital's numbers</b>The starter dashboard in the DHIS2 Dashboard app, ready to adapt.</figcaption></figure>
+  </div>
+  <p class="meta">Screens from a test server with one made-up patient.</p>
+</section>
+
+<section id="start">
+  <h2>Get started</h2><h3>Two ways to set it up</h3>
+  <p class="lead">Try it on your own computer first, or put it on your hospital's DHIS2 server for real use.
+    The <a href="setup.html">set-up guide</a> takes you through either one, step by step, in plain language.</p>
+  <div class="paths">
+    <a class="path" href="setup.html#computer"><div class="k">To try it and to train</div><h4>On your own computer</h4>
+      <ul><li>A private practice copy on your laptop (Windows or Mac)</li><li>Comes with a made-up practice hospital</li>
+        <li>No server and no IT help needed</li><li>About 30 minutes, most of it waiting for downloads</li></ul>
+      <span class="btn primary go">Open the guide</span></a>
+    <a class="path server" href="setup.html#server"><div class="k">For real patients</div><h4>On your hospital's server</h4>
+      <ul><li>For hospitals or countries that already run DHIS2</li><li>Done by your DHIS2 administrator</li>
+        <li>One step adds the registry and links it to your hospital</li><li>Updating later is the same step again</li></ul>
+      <span class="btn go">Open the guide</span></a>
+  </div>
+  <p class="join">Member hospitals of the St. Jude Global Alliance can instead join the
+    <a href="https://global.stjude.org/en-us/tools/sj-cares-tools/registry.html">SJCARES Registry run by St. Jude</a>.</p>
+</section>
+
+<section id="train">
+  <h2>Train</h2><h3>Registering a patient, in five minutes</h3>
+  <p class="lead">A narrated walk-through of the whole workflow in the DHIS2 Capture app, with captions. Click a chapter to jump to it.
+    The same steps are in the <a data-gh="tutorial/registering-a-patient.md" href="tutorial/registering-a-patient.md">written guide</a>, with screenshots.</p>
+  <div class="player">
+    <video id="v" controls preload="metadata" playsinline poster="tutorial/SJCARES-DHIS2-Registering-a-Patient-poster.jpg" src="tutorial/SJCARES-DHIS2-Registering-a-Patient.mp4">
+      <track kind="captions" src="tutorial/SJCARES-DHIS2-Registering-a-Patient.vtt" srclang="en" label="English"></video>
+    <div class="card chapters"><h4>Chapters</h4><ol id="ch"></ol>
+      <p class="n">Captions: CC button. <a href="tutorial/SJCARES-DHIS2-Registering-a-Patient.mp4" download>Download the video</a> (MP4, chapters built in) or the
+        <a href="tutorial/SJCARES-DHIS2-Registering-a-Patient.srt" download>captions</a> to translate.</p></div>
+  </div>
+  <div class="grid3" style="margin-top:22px">
+    <div class="card"><h4>Written guide</h4><p>Step by step, with screenshots and common situations (a second cancer, a transfer, a death).</p>
+      <p style="margin-top:10px"><a class="btn small" data-gh="tutorial/registering-a-patient.md" href="tutorial/registering-a-patient.md">Open the guide</a></p></div>
+    <div class="card"><h4>Practise on your computer</h4><p>Set up a <a href="setup.html#computer">practice copy on your computer</a>, with its made-up hospital, and register a pretend patient from start to finish.</p></div>
+    <div class="card"><h4>Learn DHIS2 itself</h4><p>Free online courses from the <a href="https://academy.dhis2.org/">DHIS2 Academy</a>, including Tracker and the Capture app, and the <a href="https://docs.dhis2.org/">DHIS2 documentation</a>.</p></div>
+  </div>
+</section>
+
+<section id="learn">
+  <h2>Learn</h2><h3>Cancer registration training with Cure4Kids</h3>
+  <p class="lead">The software is the easy part; good data need trained people. St. Jude's <a href="https://www.cure4kids.org/">Cure4Kids</a>
+    hosts the SJCARES registry curriculum online, free for health care professionals. The DHIS2 version asks the same
+    questions, so the same training applies.</p>
+  <div class="card feature" style="margin-bottom:18px">
+    <div><h4>Start on Cure4Kids</h4><p>Create a free account, then take the cancer registration and data abstraction courses for your role.</p></div>
+    <div class="btns"><a class="btn primary" href="https://www.cure4kids.org/">Go to Cure4Kids</a><a class="btn" href="https://global.stjude.org/en-us/programs/education-and-leadership-development/cure4kids.html">About Cure4Kids</a></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>Courses by role <span class="badge">from the SJCARES training plan</span></h4>
+      <ul class="links">
+        <li><b>Cancer Registration Course</b> <span class="badge req">all roles</span><span>Registering childhood cancer: coding, staging, follow-up. On Cure4Kids.</span></li>
+        <li><b>Data Abstraction Course: Intro to Clinical Data Abstraction</b> <span class="badge req">data entry</span><span>Finding and recording data from the medical record. Required for data entry staff; optional for physicians.</span></li>
+        <li><b>Data Abstraction Course: Intro to Pediatric Oncology</b> <span class="badge">data entry without a medical background</span><span>The basics of childhood cancer and its treatment.</span></li>
+        <li><b>TM Training Tutorial</b> <span class="badge">SJCARES TrialMaster only</span><span>For the St. Jude-run registry on TrialMaster; not needed for the DHIS2 version, which uses the video and guide above.</span></li>
+      </ul></div>
+    <div class="card"><h4>SJCARES documents</h4>
+      <ul class="links">
+        <li><a href="https://global.stjude.org/content/dam/global/sjga/en-us/documents/sjcares-registry-pediatric-cancer-registration-curriculum.pdf">Pediatric cancer registration curriculum</a><span>The full curriculum (PDF).</span></li>
+        <li><a href="https://global.stjude.org/content/dam/global/sjga/en-us/documents/sjcares-registry-data-dictionary-v2-2.pdf">SJCARES Registry data dictionary v2.2</a><span>Every variable and its definition (PDF). The DHIS2 package follows it.</span></li>
+        <li><a href="https://global.stjude.org/content/dam/global/sjga/en-us/documents/sjcares-cancer-registry-user-manual-v2-1-en.pdf">SJCARES Registry user manual v2.1</a><span>Written for the TrialMaster registry; the definitions and workflow apply (PDF).</span></li>
+        <li><a href="https://global.stjude.org/content/dam/global/sjga/en-us/documents/Registry%20Site%20Team%20Roles%20English.pdf">Registry site team roles</a> · <a href="https://global.stjude.org/content/dam/global/sjga/en-us/documents/Registry%20Site%20Team%20Roles%20Spanish.pdf">Función de roles del equipo</a><span>Who does what in a hospital registry team (PDF, English and Spanish).</span></li>
+        <li><a href="https://global.stjude.org/en-us/tools/sj-cares-tools/registry.html">The SJCARES Registry page</a><span>The registry, its team, how hospitals join, and all of the above.</span></li>
+        <li><a href="https://sjcaresregistry.stjude.org/">SJCARES Registry dashboard</a><span>The registry's own dashboard at St. Jude.</span></li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="updates">
+  <h2>Updates</h2><h3>What has changed</h3>
+  <div class="grid2">
+    <div class="card" id="changes"><p>The list of changes is in <a data-gh="dhis2-package/CHANGELOG.md" href="dhis2-package/CHANGELOG.md">CHANGELOG.md</a>.</p></div>
+    <div class="card"><h4>Staying up to date</h4>
+      <p>This page and the download update automatically whenever the registry changes. To update a server, download the
+        package again and run <code>load_sjcares.py</code> as before: it updates the registry in place and keeps your
+        hospitals and your data.</p>
+      <p style="margin-top:10px">Everything is also on <a class="ghrepo" href="https://github.com/">GitHub</a>, where you can follow changes or report a problem.</p></div>
+  </div>
+</section>
+<div class="cta">
+  <div><h3>Questions?</h3><p>Talk to Nickhill Bhakta, St. Jude Global, St. Jude Children's Research Hospital, who developed the SJCARES Registry and this DHIS2 version.
+    To join the St. Jude-run registry, see the <a href="https://global.stjude.org/en-us/tools/sj-cares-tools/registry.html">SJCARES Registry page</a>.</p></div>
+  <a class="btn primary" href="downloads/SJCARES-DHIS2-Package.zip" download>Download the package</a>
+</div>
+</div>
+
+<footer><div class="links2"><a href="https://global.stjude.org/en-us/tools/sj-cares-tools/registry.html">SJCARES Registry</a><a href="https://sjcaresregistry.stjude.org/">SJCARES Registry Dashboard</a><a href="https://www.cure4kids.org/">Cure4Kids</a><a href="https://global.stjude.org/">St. Jude Global</a><a href="https://dhis2.org/">DHIS2</a><a class="ghrepo" href="https://github.com/">GitHub</a></div>
+<div class="copy">SJCARES Registry on DHIS2 &middot; developed at St. Jude Global, St. Jude Children's Research Hospital &middot; Draft, shared for hospitals building their own registry</div><div class="stripe"></div></footer>
+
+<script src="tutorial/SJCARES-DHIS2-Registering-a-Patient-chapters.js"></script>
+<script src="downloads/package.js"></script>
+<script>
+// The GitHub repository this page is served from (owner.github.io/name/ -> github.com/owner/name): Markdown files open there.
+const m = location.hostname.match(/^([^.]+)\.github\.io$/), repo = m && location.pathname.split('/')[1];
+if (m && repo) {
+  const gh = `https://github.com/${m[1]}/${repo}`;
+  document.querySelectorAll('[data-gh]').forEach(a => a.href = `${gh}/blob/main/${a.dataset.gh}`);
+  document.querySelectorAll('.ghrepo').forEach(a => a.href = gh);
+}
+// Video chapters, written by tutorial/source/build_video.py
+const v = document.getElementById('v'), list = document.getElementById('ch'), chs = window.SJCARES_CHAPTERS || [];
+list.innerHTML = chs.map(c => `<li data-t="${c.start}"><b>${c.n}</b><span>${c.title}</span><em>${c.clock}</em></li>`).join('');
+const items = [...list.children];
+if (!items.length) list.parentElement.querySelector('h4').textContent = 'Chapters are in the video';
+items.forEach(li => li.onclick = () => { v.currentTime = +li.dataset.t + 0.05; v.play(); });
+v.addEventListener('timeupdate', () => { let k = 0; chs.forEach((c, i) => { if (v.currentTime >= c.start) k = i; });
+  items.forEach((li, i) => li.classList.toggle('cur', i === k)); });
+// Package details, written by the upload (downloads/package.js)
+const pkg = window.SJCARES_PACKAGE;
+if (pkg) document.querySelector('.pkgmeta').textContent = `${pkg.status || 'Draft'} · updated ${pkg.updated} · ${pkg.size} · for DHIS2 2.40 or later (tested on 2.43.3) · free.`;
+// The change list, from dhis2-package/CHANGELOG.md (headings and bullets only)
+fetch('dhis2-package/CHANGELOG.md').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>');
+  let html = '', inList = false;
+  t.replace(/\n {2,}/g, ' ').split('\n').forEach(l => {
+    if (l.startsWith('## ')) { if (inList) { html += '</ul>'; inList = false; } html += `<h5>${esc(l.slice(3))}</h5>`; }
+    else if (l.startsWith('- ')) { if (!inList) { html += '<ul>'; inList = true; } html += `<li>${esc(l.slice(2))}</li>`; }
+  });
+  if (inList) html += '</ul>';
+  if (html) document.getElementById('changes').innerHTML = html;
+}).catch(() => {});
+// Copy buttons on commands
+document.querySelectorAll('pre').forEach(p => { const b = document.createElement('button'); b.textContent = 'Copy';
+  b.onclick = () => { navigator.clipboard.writeText(p.firstChild.textContent.trim()); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); };
+  p.appendChild(b); });
+</script>
+</body></html>
