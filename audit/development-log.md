@@ -150,3 +150,33 @@ Final clean run: install OK (download checked against the published SHA-256), DH
 created, login lands in Capture with Demo Children's Hospital and the SJCARES registry selected, stop leaves nothing
 running. The Docker route is still untested (no Docker on this Mac). The guide and README mention the port message
 and that stopping takes about a minute.
+
+### T-11 · Morphology list linked to topography (Draft 1.1)
+
+> i've played with the DHIS 2 approach and I noticed that unlike the trailmaster version, there is no linked logic for some of the variables. FOr example, on trialmaster, if i give the tool a topography code, it will limit the morphologies to a subset that fit that topography. Does DHIS2 have the functionality to add these types of logic approaches?
+
+> Use the SEER list
+
+> adding the trailmaster version i have, which may or may not be correct. We should cross check against seer.
+
+**Done** — DHIS2 can do this with option groups and "show option group" program rules; the first build did not
+include it. The TrialMaster mapping file (40 topography ranges, groups AA to BN, and a morphology list per group) was
+compared with the SEER ICD-O-3 Site/Histology Validation List (29 April 2022) on all 252,120 pairs:
+
+- TrialMaster is much looser than SEER (175,336 pairs allowed that SEER does not list, about 530 per site).
+- TrialMaster blocks 691 pairs that SEER lists as valid (107 sites, 113 morphologies), mostly adult carcinomas but
+  also infantile fibrosarcoma, mesenchymal chondrosarcoma, chondrosarcoma and malignant solitary fibrous tumour.
+- 18 typical childhood pairs were allowed by both.
+- The mapping file and the TDS disagree on groups AC and AN; topography 119 falls in two ranges; several ranges do
+  not follow ICD-O-3 site boundaries. REDCap stores C02.3 as "23" rather than "023".
+
+Built on SEER, as asked: `build/seer_site_morphology.csv` (from SEER's Excel file, by `build/make_seer_list.py`),
+80 option groups and 160 rules added by `generate_metadata.py`; nothing else in the package changed (checked object
+by object). The validator now checks every pair against SEER (0 mismatches). Tested on a fresh test server in a
+browser: long bone offers 140 morphologies, retina 161 (both equal to SEER), and changing the topography shows an
+error on a morphology that no longer fits.
+
+**Not done / open** — Sending a mismatched pair straight to the DHIS2 API was accepted by the server; so was a male
+patient with an ovary topography, which is a Draft 1.0 rule. The checks work in the Capture form; why the server does
+not apply "show error" rules to API imports is not yet understood. The other TrialMaster linked lists (laterality,
+Toronto tiers, treatment lists) have not been compared yet.

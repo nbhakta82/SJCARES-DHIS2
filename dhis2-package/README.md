@@ -4,7 +4,7 @@ A DHIS2 copy of the SJCARES core registry data collection tool, generated from t
 dictionary (`CAREREGREDCAP_DataDictionary_2026-09-02.csv`) with additional checks ported from the
 TrialMaster specification (`CAREREG_TDS_06032025.xlsx`).
 
-**Status: Draft 1.0, imported and tested on a local DHIS2 2.43.3 server.** Changes: [CHANGELOG.md](CHANGELOG.md). See "What has and has not been
+**Status: Draft 1.1, imported and tested on a local DHIS2 2.43.3 server.** Changes: [CHANGELOG.md](CHANGELOG.md). See "What has and has not been
 tested" below.
 
 ## Files
@@ -25,12 +25,12 @@ One Tracker program, **SJCARES Childhood Cancer Registry**, on a tracked entity 
 | SJCARES form | DHIS2 | Notes |
 |---|---|---|
 | Essential Information, 01 Demographics | Enrollment (28 tracked entity attributes, 5 sections) | Enrollment date = Day 0. SJCARES ID is auto-generated (`SJC-000001`…). Medical Record Number is unique within a hospital. |
-| 02 Diagnosis | Program stage, due day 90 | ICD-O-3 topography (330 codes) and morphology (764 codes). ICCC-3 code and age at diagnosis are filled in automatically. |
+| 02 Diagnosis | Program stage, due day 90 | ICD-O-3 topography (330 codes) and morphology (764 codes). Once a topography is chosen, the morphology list shows only the codes that are valid for that site (SEER list). ICCC-3 code and age at diagnosis are filled in automatically. |
 | 03 Staging | Program stage, due day 90 | Toronto Tier 1 / Tier 2 fields appear according to the ICCC-3 code, as in REDCap. |
 | 04 Treatment | Program stage, due day 182 | |
 | Follow-Up Year 1–5 | One repeatable program stage, due day 365 then yearly | Add one event per year. Not limited to five years. |
 
-Totals: 314 data elements, 83 option sets (2,116 options), 368 program rules, 22 program indicators,
+Totals: 314 data elements, 83 option sets (2,116 options), 80 option groups, 528 program rules, 22 program indicators,
 8 charts/tables and 1 dashboard.
 
 ### Dashboard
@@ -75,6 +75,17 @@ server (made-up patient only), and `build_video.py` rebuilds everything.
 - ICCC-3 extended classification, assigned from morphology + topography exactly as the REDCap
   formula does (first matching branch wins).
 - Age at diagnosis.
+- **Morphology filtered by topography** (new in Draft 1.1). TrialMaster limits the morphology list according to the
+  topography. DHIS2 does the same, using the SEER ICD-O-3 Site/Histology Validation List (29 April 2022) instead of
+  the TrialMaster groups: 80 option groups (one per SEER site group) and 160 rules. Choosing a topography narrows the
+  morphology list to the SEER-valid codes for that site (for example 140 of 764 for long bones, 161 for retina), and a
+  morphology that does not fit the topography shows an error in the form. The TrialMaster filter was compared with
+  SEER first; it is looser (it offers about 530 extra morphologies per site) and it blocks 691 SEER-valid pairs,
+  including infantile fibrosarcoma at 13 sites. Details:
+  [Topography-Morphology-Crosscheck-TrialMaster-vs-SEER.xlsx](Topography-Morphology-Crosscheck-TrialMaster-vs-SEER.xlsx).
+  SEER is strict: a rare pair that SEER accepts only with an override cannot be chosen. To switch the filter off,
+  delete the rules named "SJC dx SEER morphology ..." in Maintenance. The list comes from
+  `build/seer_site_morphology.csv` (made by `build/make_seer_list.py`).
 - Warnings shown in REDCap (not-confirmed diagnosis, date of diagnosis before birth, follow-up
   before diagnosis) and the cause-of-death guidance notes (shown in the feedback panel).
 - From TrialMaster: date of birth before 1980, diagnosis date vs onset / first assessment dates,
@@ -162,11 +173,19 @@ Offline, with `validate_package.py`:
   the same answer on 204,400 simulated records.
 - The ICCC-3 rules agree with the REDCap formula on 30,000 morphology/topography pairs, with
   exactly one rule firing each time.
+- The morphology filter agrees with the SEER list on all 252,120 topography x morphology pairs.
 
 On a local DHIS2 2.43.3 server (PostgreSQL 19, Tomcat 11):
 
 - The package imports cleanly (dry run and real import, no errors or warnings).
-- DHIS2's own expression checker accepts all 368 rule conditions and all 55 assignment expressions.
+- DHIS2's own expression checker accepts all 368 rule conditions of Draft 1.0 and all 55 assignment expressions
+  (not re-run for the 160 filter rules of Draft 1.1; those were tested in the Capture app, next line).
+- Morphology filter in the Capture app (Draft 1.1, fresh server): long bone topography offers 140 morphologies
+  (osteosarcoma yes, retinoblastoma no); changing the topography to retina shows the error on the osteosarcoma
+  already entered and offers 161 morphologies (retinoblastoma yes, osteosarcoma no). Both counts match SEER.
+  Not enforced when data is sent straight to the DHIS2 API instead of typed in Capture: in a test the server
+  accepted a mismatched pair, and also a male patient with an ovary topography (a Draft 1.0 rule), so "show error"
+  rules should be treated as form checks only until that is understood.
 - In the Capture app, with one test patient (ALL, morphology 9820/3):
   - Registration: sections, auto-generated SJCARES ID, and "not applicable" tick boxes hiding the
     national ID and phone fields.

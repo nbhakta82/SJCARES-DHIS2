@@ -2,6 +2,17 @@
 
 Newest first. The website shows this list.
 
+## Draft 1.1 · 16 December 2026
+
+- Morphology list now depends on the topography, as in TrialMaster: after a topography is chosen, only the
+  morphologies valid for that site are offered, and a pair that does not fit shows an error. Uses the SEER ICD-O-3
+  Site/Histology Validation List (2022): 80 option groups and 160 new rules (528 rules in all). Checked against SEER
+  on all 252,120 pairs and tested in the Capture app.
+- Cross-check of the TrialMaster topography/morphology filter against SEER added to the package
+  (`Topography-Morphology-Crosscheck-TrialMaster-vs-SEER.xlsx`).
+- Set-up fixes: the Mac/Linux installer and `load_sjcares.py` were tested from scratch and four problems fixed
+  (installer stopping at the database step, port clashes, the start page after login, stopping the server).
+
 ## Draft 1.0 · 15 December 2026
 
 - First release: the SJCARES core registry as a DHIS2 Tracker program (enrollment, Diagnosis, Staging, Treatment,
