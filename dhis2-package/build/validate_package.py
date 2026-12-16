@@ -245,6 +245,13 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "seer_site_mo
             a, _, b = part.strip().partition("-")
             for i in range(int(a[1:]), int(b[1:] if b else a[1:]) + 1):
                 seer_valid[i] = ms
+approved = collections.defaultdict(set)      # clinician-approved additions to SEER
+_add = os.path.join(os.path.dirname(os.path.abspath(__file__)), "morphology_additions.csv")
+if os.path.exists(_add):
+    with open(_add, encoding="utf-8") as fh:
+        for row in _csv.DictReader(fh):
+            if row["status"].strip().lower() == "approved":
+                approved[row["topography"].strip()].add(row["morphology"].strip().replace("/", "-"))
 groups = {g["id"]: {opt_by_id[o["id"]]["code"] for o in g["options"]} for g in meta.get("optionGroups", [])}
 shown, checks = collections.defaultdict(list), []
 for r in meta["programRules"]:
@@ -266,14 +273,15 @@ for t in TOP:
         continue
     for mcode in MOR:
         pairs += 1
-        ok_seer = mcode in seer_valid.get(int(t), set())
+        ok_seer = mcode in seer_valid.get(int(t), set()) or mcode in approved[t]
         ok_list = mcode in shown[t][0]
         blocked = any(t in ts and mcode not in ms for ts, ms in checks)
         if ok_list != ok_seer or blocked == ok_seer:
             wrong += 1
             if wrong <= 5:
                 bad("SEER filter disagrees for topography %s, morphology %s" % (t, mcode))
-print("morphology filter: %d topography x morphology pairs checked against SEER, %d mismatches" % (pairs, wrong))
+print("morphology filter: %d topography x morphology pairs checked against SEER (+%d approved additions), %d mismatches"
+      % (pairs, sum(len(v) for v in approved.values()), wrong))
 
 # ---------------------------------------------------------------- laterality filter (SEER)
 # Re-derive from seer_laterality_sites.csv what each topography should allow and compare with the package's rules.

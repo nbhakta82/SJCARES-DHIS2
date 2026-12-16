@@ -985,26 +985,40 @@ class Build:
         osid = morph_de["optionSet"]["id"]
         morph_opt = {o["code"]: o["id"] for o in self.meta["options"] if o["optionSet"]["id"] == osid}
         top_codes = [o["code"] for o in self.meta["options"] if o["optionSet"]["id"] == top_de["optionSet"]["id"]]
-        site_of = {}
-        groups = collections.OrderedDict()          # frozenset(valid morphology option codes) -> [site names, topographies]
+        # Pairs a clinician approved in addition to SEER (morphology_additions.csv, status "approved").
+        extra = collections.defaultdict(set)
+        add = os.path.join(os.path.dirname(os.path.abspath(__file__)), "morphology_additions.csv")
+        n_extra = 0
+        if os.path.exists(add):
+            with open(add, encoding="utf-8") as fh:
+                for row in csv.DictReader(fh):
+                    if row["status"].strip().lower() == "approved":
+                        t, mc = row["topography"].strip(), row["morphology"].strip().replace("/", "-")
+                        if t not in top_codes or mc not in morph_opt:
+                            raise SystemExit("morphology_additions.csv: unknown code in %s / %s" % (t, mc))
+                        extra[t].add(mc)
+                        n_extra += 1
+        site_of, valid_of, order = {}, {}, []
         with open(src, encoding="utf-8") as fh:
             for row in csv.DictReader(fh):
                 nums = set()
                 for part in row["seer_site_recode"].split(","):
                     a, _, b = part.strip().partition("-")
                     nums |= set(range(int(a[1:]), int(b[1:] if b else a[1:]) + 1))
-                tops = {c for c in top_codes if int(c) in nums}      # by number: REDCap stores C02.3 as "23"
-                if not tops:
-                    continue
-                valid = frozenset(c.replace("/", "-") for c in row["valid_morphology_codes"].split()) & set(morph_opt)
-                g = groups.setdefault(valid, [[], set()])
-                g[0].append(row["site_description"])
-                g[1] |= tops
-                for t in tops:
+                valid = {c.replace("/", "-") for c in row["valid_morphology_codes"].split()} & set(morph_opt)
+                for t in sorted(c for c in top_codes if int(c) in nums):      # by number: REDCap stores C02.3 as "23"
                     site_of[t] = row["site_description"]
+                    valid_of[t] = frozenset(valid | extra[t])
+                    order.append(t)
         missing = [c for c in top_codes if c not in site_of]
         if missing:
             raise SystemExit("topography codes not covered by the SEER list: %s" % missing)
+        groups = collections.OrderedDict()          # frozenset(valid morphology option codes) -> [site names, topographies]
+        for t in order:
+            g = groups.setdefault(valid_of[t], [[], set()])
+            if site_of[t] not in g[0]:
+                g[0].append(site_of[t])
+            g[1].add(t)
         top_var, morph_var = self.var("diagtop", "diagnosis"), self.var("diagmorp", "diagnosis")
         for n, (valid, (sites, tops)) in enumerate(groups.items(), 1):
             label = " / ".join(s.title() for s in sites)
@@ -1026,8 +1040,8 @@ class Build:
                                 content="This morphology is not on the SEER list of valid morphologies for this "
                                         "topography (%s). Check the topography and the morphology." % label.lower())],
                           stage="diagnosis", source=src_txt)
-        self.report.append("morphology filter: %d SEER site groups -> %d option groups (%d topographies)"
-                           % (sum(len(g[0]) for g in groups.values()), len(groups), len(site_of)))
+        self.report.append("morphology filter: %d SEER site groups -> %d option groups (%d topographies), "
+                           "%d clinician-approved additions" % (len(set(site_of.values())), len(groups), len(site_of), n_extra))
 
     # ----- laterality options limited by topography (SEER Program Coding and Staging Manual 2026, "Laterality")
     def build_laterality_filter(self):
