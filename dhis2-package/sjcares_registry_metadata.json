@@ -95174,7 +95174,7 @@
     "id": "NJUZIvAdHDO"
    },
    "programRuleActionType": "SHOWERROR",
-   "content": "This laterality does not fit the topography: it is a paired site, and 'midline tumor' applies only to brain, cranial nerve, cerebral meninges and skin of face, scalp, neck and trunk sites. Choose one of the options offered.",
+   "content": "This laterality does not fit the topography, which is a paired site. Choose one of the options offered.",
    "dataElement": {
     "id": "sscy5ie7m8U"
    }
@@ -95198,7 +95198,7 @@
     "id": "vGzJP17fMbN"
    },
    "programRuleActionType": "SHOWERROR",
-   "content": "This laterality does not fit the topography: it is a paired site. Choose one of the options offered.",
+   "content": "This laterality does not fit the topography, which is a paired site. Choose one of the options offered.",
    "dataElement": {
     "id": "sscy5ie7m8U"
    }

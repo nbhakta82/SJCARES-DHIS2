@@ -1081,11 +1081,8 @@ class Build:
                           "%s && d2:hasValue(%s) && !d2:validatePattern(%s, '^(%s)$')"
                           % (in_set(codes), lat_var, lat_var, "|".join(allowed)),
                           [dict(type="SHOWERROR", item=lat_de["id"],
-                                content="This laterality does not fit the topography: it is a paired site%s. Choose one of "
-                                        "the options offered." % ("" if key == "midline" else
-                                                                  ", and 'midline tumor' applies only to brain, cranial "
-                                                                  "nerve, cerebral meninges and skin of face, scalp, neck "
-                                                                  "and trunk sites"))],
+                                content="This laterality does not fit the topography, which is a paired site. "
+                                        "Choose one of the options offered.")],
                           stage="diagnosis", source=src_txt)
         self.add_rule("dx laterality not a paired site", in_set(unpaired),
                       [dict(type="ASSIGN", data="'0'", item=lat_de["id"])], stage="diagnosis", priority=1, source=src_txt)

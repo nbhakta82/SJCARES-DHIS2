@@ -180,3 +180,33 @@ error on a morphology that no longer fits.
 patient with an ovary topography, which is a Draft 1.0 rule. The checks work in the Capture form; why the server does
 not apply "show error" rules to API imports is not yet understood. The other TrialMaster linked lists (laterality,
 Toronto tiers, treatment lists) have not been compared yet.
+
+### T-12 · Laterality linked to topography, and a review workbook for clinicians (Draft 1.2)
+
+> Load it
+
+> show me the cross-check spreadsheet if there are inconsistencies or areas that are not clear. I can have a human clinician review. On that sheet, if you have an idea of what you think it should be as a recommendation, share it and we can validate it. In addition, you can apply the same rules for laterality. Based on the ICD codes we should limit options for laterality accordingly.
+
+**Done**
+
+- Draft 1.1 loaded onto the local server on port 8080 (400 objects created, 3,837 updated, none rejected).
+- Laterality: TrialMaster's logic (edits TUMLAT_DVA_1 / TUMLAT_RO_1, reassembled from two rows of the TDS) puts 76
+  topographies in five sets and sets every other site to 0 "Not a paired site". The SEER Program Coding and Staging
+  Manual (2023, 2026 and 2027 editions read from the PDFs; the 2026 table also checked as a rendered page) lists 47
+  rows of paired sites and allows "midline tumor" only for C700, C710-C714, C722-C725, C443, C444, C445. Differences:
+  six TrialMaster sites are not in SEER (090, 091, 300, 340, 413, 414); SEER has 444, TrialMaster does not; and which
+  options each TrialMaster set offers is not in the export (the filter script TUMLAT_DCF_1 is missing).
+- Built on SEER: `build/seer_laterality_sites.csv`, 2 option groups, 5 rules. Paired sites: 1, 2, 3, 4, 9 (plus 5 at
+  the 13 midline sites); 253 unpaired sites: set to 0 and locked; the six disputed sites: unrestricted until reviewed.
+  Validator: 2,310 topography x laterality pairs against SEER, 0 mismatches. Browser test on a fresh test server:
+  all five situations behaved as designed. (A first run seemed to show "Right" selected by itself; that was the test
+  pressing Escape in the open list, not the rules.)
+- SEER is too strict for childhood cancer: of 169 typical childhood pairs, SEER blocks 14 (TrialMaster 2).
+  `build/morphology_additions.csv` now holds 27 proposed pairs; the generator applies only rows marked "approved"
+  (none yet), and the mechanism was proven on a scratch copy with all 27 approved.
+- Review workbook (`Topography-Morphology-Crosscheck-TrialMaster-vs-SEER.xlsx`): sheet "Review" with 19 points, each
+  with what was found, what DHIS2 does now, a recommendation, the reason and how sure; sheet "Proposed additions";
+  the 169 childhood pairs; laterality for all 330 topographies.
+
+**Not done / open** — The local server on port 8080 has Draft 1.1, not 1.2. The reworded laterality error text was
+rebuilt and validated but not re-run in the browser. API imports still bypass "show error" rules.

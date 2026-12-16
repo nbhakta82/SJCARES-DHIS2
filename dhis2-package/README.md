@@ -4,7 +4,7 @@ A DHIS2 copy of the SJCARES core registry data collection tool, generated from t
 dictionary (`CAREREGREDCAP_DataDictionary_2026-09-02.csv`) with additional checks ported from the
 TrialMaster specification (`CAREREG_TDS_06032025.xlsx`).
 
-**Status: Draft 1.1, imported and tested on a local DHIS2 2.43.3 server.** Changes: [CHANGELOG.md](CHANGELOG.md). See "What has and has not been
+**Status: Draft 1.2, imported and tested on a local DHIS2 2.43.3 server.** Changes: [CHANGELOG.md](CHANGELOG.md). See "What has and has not been
 tested" below.
 
 ## Files
@@ -25,12 +25,12 @@ One Tracker program, **SJCARES Childhood Cancer Registry**, on a tracked entity 
 | SJCARES form | DHIS2 | Notes |
 |---|---|---|
 | Essential Information, 01 Demographics | Enrollment (28 tracked entity attributes, 5 sections) | Enrollment date = Day 0. SJCARES ID is auto-generated (`SJC-000001`…). Medical Record Number is unique within a hospital. |
-| 02 Diagnosis | Program stage, due day 90 | ICD-O-3 topography (330 codes) and morphology (764 codes). Once a topography is chosen, the morphology list shows only the codes that are valid for that site (SEER list). ICCC-3 code and age at diagnosis are filled in automatically. |
+| 02 Diagnosis | Program stage, due day 90 | ICD-O-3 topography (330 codes) and morphology (764 codes). Once a topography is chosen, the morphology list shows only the codes that are valid for that site (SEER list), and the laterality options depend on whether the site is paired. ICCC-3 code and age at diagnosis are filled in automatically. |
 | 03 Staging | Program stage, due day 90 | Toronto Tier 1 / Tier 2 fields appear according to the ICCC-3 code, as in REDCap. |
 | 04 Treatment | Program stage, due day 182 | |
 | Follow-Up Year 1–5 | One repeatable program stage, due day 365 then yearly | Add one event per year. Not limited to five years. |
 
-Totals: 314 data elements, 83 option sets (2,116 options), 80 option groups, 528 program rules, 22 program indicators,
+Totals: 314 data elements, 83 option sets (2,116 options), 82 option groups, 533 program rules, 22 program indicators,
 8 charts/tables and 1 dashboard.
 
 ### Dashboard
@@ -86,6 +86,18 @@ server (made-up patient only), and `build_video.py` rebuilds everything.
   SEER is strict: a rare pair that SEER accepts only with an override cannot be chosen. To switch the filter off,
   delete the rules named "SJC dx SEER morphology ..." in Maintenance. The list comes from
   `build/seer_site_morphology.csv` (made by `build/make_seer_list.py`).
+  SEER alone is too strict for childhood cancer: of 169 typical childhood pairs it blocks 14 (for example
+  extraosseous Ewing sarcoma in soft tissue and sacrococcygeal germ cell tumours). Pairs a clinician approves are
+  added on top of SEER through `build/morphology_additions.csv`: set `status` to `approved` and rebuild. 27 pairs are
+  proposed there and none is applied yet.
+- **Laterality limited by topography** (new in Draft 1.2), following the SEER Program Coding and Staging Manual 2026
+  (`build/seer_laterality_sites.csv`). Paired sites offer right, left, one side unspecified, bilateral and no
+  information; "midline tumor" is offered only for the 13 brain, cranial nerve, meninges and skin sites SEER names;
+  "Not a paired site" is not offered. For the 253 sites that are not paired, laterality is set to "Not a paired site"
+  and locked, as in TrialMaster. Six sites that TrialMaster treats as paired but SEER does not list (090, 091, 300,
+  340, 413, 414) keep all options until a clinician decides (`LATERALITY_UNDER_REVIEW` in the generator).
+- **Points for clinical review** are listed with a recommendation each in the cross-check workbook (sheets "Review"
+  and "Proposed additions").
 - Warnings shown in REDCap (not-confirmed diagnosis, date of diagnosis before birth, follow-up
   before diagnosis) and the cause-of-death guidance notes (shown in the feedback panel).
 - From TrialMaster: date of birth before 1980, diagnosis date vs onset / first assessment dates,
@@ -173,7 +185,8 @@ Offline, with `validate_package.py`:
   the same answer on 204,400 simulated records.
 - The ICCC-3 rules agree with the REDCap formula on 30,000 morphology/topography pairs, with
   exactly one rule firing each time.
-- The morphology filter agrees with the SEER list on all 252,120 topography x morphology pairs.
+- The morphology filter agrees with the SEER list on all 252,120 topography x morphology pairs, and the laterality
+  rules agree with the SEER table on all 2,310 topography x laterality pairs.
 
 On a local DHIS2 2.43.3 server (PostgreSQL 19, Tomcat 11):
 
@@ -183,7 +196,10 @@ On a local DHIS2 2.43.3 server (PostgreSQL 19, Tomcat 11):
 - Morphology filter in the Capture app (Draft 1.1, fresh server): long bone topography offers 140 morphologies
   (osteosarcoma yes, retinoblastoma no); changing the topography to retina shows the error on the osteosarcoma
   already entered and offers 161 morphologies (retinoblastoma yes, osteosarcoma no). Both counts match SEER.
-  Not enforced when data is sent straight to the DHIS2 API instead of typed in Capture: in a test the server
+- Laterality in the Capture app (Draft 1.2, fresh server): long bone offers 5 options (no "not paired", no
+  "midline"); frontal lobe offers 6 (with "midline"); liver is set to "Not a paired site" and locked; nasal cavity
+  (under review) offers all 7; changing to retina with "Not a paired site" entered shows an error.
+- These checks are not enforced when data is sent straight to the DHIS2 API instead of typed in Capture: in a test the server
   accepted a mismatched pair, and also a male patient with an ovary topography (a Draft 1.0 rule), so "show error"
   rules should be treated as form checks only until that is understood.
 - In the Capture app, with one test patient (ALL, morphology 9820/3):

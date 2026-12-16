@@ -17,5 +17,5 @@ dashboards                   1
 staging/other conditions expressed on ICD-O codes instead of ICCC code: 9
 longest rule condition (chars): 77718
 NOTE: REDCap ICCC formula returns 'IXc' for the IXe branch; DHIS2 assigns 'IXe'.
-morphology filter: 82 SEER site groups -> 80 option groups (330 topographies)
+morphology filter: 82 SEER site groups -> 80 option groups (330 topographies), 0 clinician-approved additions
 laterality filter: 71 paired sites (13 of them with midline), 253 not paired (set to 0), 6 under review (unrestricted)

@@ -2,6 +2,15 @@
 
 Newest first. The website shows this list.
 
+## Draft 1.2 · 16 December 2026
+
+- Laterality now depends on the topography (SEER manual 2026): paired sites offer only the paired-site options,
+  "midline tumor" only where SEER allows it, and sites that are not paired are set to "Not a paired site"
+  automatically. 2 option groups and 5 rules (533 rules in all). Checked against SEER and tested in the Capture app.
+- Review workbook for clinicians: 19 points where TrialMaster, REDCap and SEER differ or are unclear, each with a
+  recommendation, plus 27 proposed childhood site/morphology pairs that SEER blocks (not applied until approved).
+- Approved pairs can be added on top of SEER through `build/morphology_additions.csv`.
+
 ## Draft 1.1 · 16 December 2026
 
 - Morphology list now depends on the topography, as in TrialMaster: after a topography is chosen, only the
