@@ -282,6 +282,9 @@ ICCC_GROUPS = collections.OrderedDict([
     ("XII", "Other and unspecified")])
 ICCC_NO_STAGING = ["Ic", "Id", "Ie", "IIe", "VIc", "VIIc"]   # TrialMaster STGDIAG_DVA_1
 MALE_ONLY_TOP_BLOCK = "510 511 512 518 519 529 530 531 538 539 540 541 542 543 548 549 559 569 570 571 572 573 574 577 578 579 589".split()
+# Laterality: sites TrialMaster treats as paired but the SEER manual (2026) does not list. Until a clinician decides,
+# the laterality list is left unrestricted for these (see the cross-check workbook, sheet "Review").
+LATERALITY_UNDER_REVIEW = "090 091 300 340 413 414".split()
 FEMALE_ONLY_TOP_BLOCK = "600 601 602 608 609 619 620 621 629 630 631 632 637 638 639".split()
 
 
@@ -1026,6 +1029,55 @@ class Build:
         self.report.append("morphology filter: %d SEER site groups -> %d option groups (%d topographies)"
                            % (sum(len(g[0]) for g in groups.values()), len(groups), len(site_of)))
 
+    # ----- laterality options limited by topography (SEER Program Coding and Staging Manual 2026, "Laterality")
+    def build_laterality_filter(self):
+        """Paired sites (SEER table "Sites for Which Laterality Codes Must Be Recorded"): codes 1, 2, 3, 4, 9, plus 5
+        (midline) only for the sites SEER names. Other sites: laterality is set to 0 "Not a paired site", as
+        TrialMaster and SEER*DMS do. Sites in LATERALITY_UNDER_REVIEW are left unrestricted."""
+        src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seer_laterality_sites.csv")
+        de = {d["code"]: d for d in self.meta["dataElements"]}
+        top_de, lat_de = de[PREFIX + "_DIAGTOP"], de[PREFIX + "_TUMLAT"]
+        osid = lat_de["optionSet"]["id"]
+        lat_opt = {o["code"]: o["id"] for o in self.meta["options"] if o["optionSet"]["id"] == osid}
+        top_codes = [o["code"] for o in self.meta["options"] if o["optionSet"]["id"] == top_de["optionSet"]["id"]]
+        paired, midline = set(), set()
+        with open(src, encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                a, _, b = row["icd_o_3_codes"].partition("-")
+                nums = set(range(int(a[1:]), int(b[1:] if b else a[1:]) + 1))
+                (midline if row["midline_code_5_allowed"] == "yes" else paired).update(c for c in top_codes if int(c) in nums)
+        review = set(LATERALITY_UNDER_REVIEW) & set(top_codes)
+        if review & (paired | midline):
+            raise SystemExit("laterality: a site under review is in the SEER table")
+        unpaired = set(top_codes) - paired - midline - review
+        top_var, lat_var = self.var("diagtop", "diagnosis"), self.var("tumlat", "diagnosis")
+        src_txt = "SEER Program Coding and Staging Manual 2026, Laterality (TrialMaster TUMLAT_DCF_1 / TUMLAT_DVA_1)"
+        in_set = lambda codes: "d2:hasValue(%s) && d2:validatePattern(%s, '^(%s)$')" % (top_var, top_var, "|".join(sorted(codes)))
+        for key, label, codes, allowed in (
+                ("paired", "paired site", paired, ["1", "2", "3", "4", "9"]),
+                ("midline", "paired site where a midline tumour is possible", midline, ["1", "2", "3", "4", "5", "9"])):
+            gid = uid("optiongroup", "laterality", key)
+            self.meta["optionGroups"].append(dict(
+                id=gid, name="%s Laterality - %s" % (PREFIX, label), shortName=("%s Laterality %s" % (PREFIX, key))[:50],
+                code="%s_LATERALITY_%s" % (PREFIX, key.upper()), optionSet=ref(osid),
+                options=[ref(lat_opt[c]) for c in allowed], sharing={"public": "rw------"}))
+            self.add_rule("dx laterality list %s" % key, in_set(codes),
+                          [dict(type="SHOWOPTIONGROUP", item=lat_de["id"], optionGroup=gid)], stage="diagnosis", source=src_txt)
+            self.add_rule("dx laterality check %s" % key,
+                          "%s && d2:hasValue(%s) && !d2:validatePattern(%s, '^(%s)$')"
+                          % (in_set(codes), lat_var, lat_var, "|".join(allowed)),
+                          [dict(type="SHOWERROR", item=lat_de["id"],
+                                content="This laterality does not fit the topography: it is a paired site%s. Choose one of "
+                                        "the options offered." % ("" if key == "midline" else
+                                                                  ", and 'midline tumor' applies only to brain, cranial "
+                                                                  "nerve, cerebral meninges and skin of face, scalp, neck "
+                                                                  "and trunk sites"))],
+                          stage="diagnosis", source=src_txt)
+        self.add_rule("dx laterality not a paired site", in_set(unpaired),
+                      [dict(type="ASSIGN", data="'0'", item=lat_de["id"])], stage="diagnosis", priority=1, source=src_txt)
+        self.report.append("laterality filter: %d paired sites (%d of them with midline), %d not paired (set to 0), "
+                           "%d under review (unrestricted)" % (len(paired | midline), len(midline), len(unpaired), len(review)))
+
     def build_program(self):
         # tracked entity type
         tet_attrs = ["subjid", "fname", "lname", "dob", "sex"]
@@ -1213,6 +1265,7 @@ class Build:
         self.init_pairs()
         self.build_rules()
         self.build_morph_filter()
+        self.build_laterality_filter()
         self.build_program()
         self.build_indicators()
         self.build_dashboard()

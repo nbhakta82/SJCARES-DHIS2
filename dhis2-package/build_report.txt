@@ -1,6 +1,6 @@
 options                      2116
 optionSets                   83
-optionGroups                 80
+optionGroups                 82
 trackedEntityAttributes      28
 trackedEntityTypes           1
 dataElements                 314
@@ -8,9 +8,9 @@ programs                     1
 programSections              5
 programStages                4
 programStageSections         51
-programRuleVariables         238
-programRules                 528
-programRuleActions           757
+programRuleVariables         239
+programRules                 533
+programRuleActions           762
 programIndicators            22
 visualizations               8
 dashboards                   1
@@ -18,3 +18,4 @@ staging/other conditions expressed on ICD-O codes instead of ICCC code: 9
 longest rule condition (chars): 77718
 NOTE: REDCap ICCC formula returns 'IXc' for the IXe branch; DHIS2 assigns 'IXe'.
 morphology filter: 82 SEER site groups -> 80 option groups (330 topographies)
+laterality filter: 71 paired sites (13 of them with midline), 253 not paired (set to 0), 6 under review (unrestricted)

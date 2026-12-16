@@ -1,0 +1,48 @@
+icd_o_3_codes,site,midline_code_5_allowed
+C079,Parotid gland,no
+C080,Submandibular gland,no
+C081,Sublingual gland,no
+C098,Overlapping lesion of tonsil,no
+C099,"Tonsil, NOS",no
+C301,Middle ear,no
+C310,Maxillary sinus,no
+C312,Frontal sinus,no
+C341-C349,Lung,no
+C384,Pleura,no
+C400,"Long bones of upper limb, scapula, and associated joints",no
+C401,Short bones of upper limb and associated joints,no
+C402,Long bones of lower limb and associated joints,no
+C403,Short bones of lower limb and associated joints,no
+C441,Skin of the eyelid,no
+C442,Skin of the external ear,no
+C443,Skin of other and unspecific parts of the face,yes
+C444,Skin of scalp and neck,yes
+C445,Skin of trunk,yes
+C446,Skin of upper limb and shoulder,no
+C447,Skin of the lower limb and hip,no
+C471,Peripheral nerves and autonomic nervous system of upper limb and shoulder,no
+C472,Peripheral nerves and autonomic nervous system of the lower limb and hip,no
+C491,"Connective, subcutaneous, and other soft tissues of upper limb and shoulder",no
+C492,"Connective, subcutaneous, and other soft tissues of the lower limb and hip",no
+C500-C509,Breast,no
+C569,Ovary,no
+C570,Fallopian tube,no
+C620-C629,Testis,no
+C630,Epididymis,no
+C631,Spermatic cord,no
+C649,"Kidney, NOS",no
+C659,Renal pelvis,no
+C669,Ureter,no
+C690-C699,Eye and adnexa,no
+C700,"Cerebral meninges, NOS",yes
+C710,Cerebrum,yes
+C711,Frontal lobe,yes
+C712,Temporal lobe,yes
+C713,Parietal lobe,yes
+C714,Occipital lobe,yes
+C722,Olfactory nerve,yes
+C723,Optic nerve,yes
+C724,Acoustic nerve,yes
+C725,"Cranial nerve, NOS",yes
+C740-C749,Adrenal gland,no
+C754,Carotid body,no

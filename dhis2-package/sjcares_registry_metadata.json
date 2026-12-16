@@ -63005,6 +63005,67 @@
    "sharing": {
     "public": "rw------"
    }
+  },
+  {
+   "id": "epJ8NPgwxB5",
+   "name": "SJC Laterality - paired site",
+   "shortName": "SJC Laterality paired",
+   "code": "SJC_LATERALITY_PAIRED",
+   "optionSet": {
+    "id": "qbP9eKrwsIE"
+   },
+   "options": [
+    {
+     "id": "pjFOvNN8CUt"
+    },
+    {
+     "id": "kx4sKofUrKV"
+    },
+    {
+     "id": "fma20RwEtt6"
+    },
+    {
+     "id": "N9Ou6G5CnBo"
+    },
+    {
+     "id": "odhQQQPbPYQ"
+    }
+   ],
+   "sharing": {
+    "public": "rw------"
+   }
+  },
+  {
+   "id": "qPB22ViGZrK",
+   "name": "SJC Laterality - paired site where a midline tumour is possible",
+   "shortName": "SJC Laterality midline",
+   "code": "SJC_LATERALITY_MIDLINE",
+   "optionSet": {
+    "id": "qbP9eKrwsIE"
+   },
+   "options": [
+    {
+     "id": "pjFOvNN8CUt"
+    },
+    {
+     "id": "kx4sKofUrKV"
+    },
+    {
+     "id": "fma20RwEtt6"
+    },
+    {
+     "id": "N9Ou6G5CnBo"
+    },
+    {
+     "id": "fZH9CfEzTqJ"
+    },
+    {
+     "id": "odhQQQPbPYQ"
+    }
+   ],
+   "sharing": {
+    "public": "rw------"
+   }
   }
  ],
  "trackedEntityAttributes": [
@@ -77389,6 +77450,19 @@
    "programStage": {
     "id": "x9rxhxLveau"
    }
+  },
+  {
+   "id": "LlO7il0tDqK",
+   "name": "tumlat",
+   "program": {
+    "id": "eMcSwmTFgh0"
+   },
+   "programRuleVariableSourceType": "DATAELEMENT_CURRENT_EVENT",
+   "useCodeForOptionSet": true,
+   "valueType": "TEXT",
+   "dataElement": {
+    "id": "sscy5ie7m8U"
+   }
   }
  ],
  "programRules": [
@@ -87028,6 +87102,92 @@
    "programStage": {
     "id": "I0X6bIX8pcP"
    }
+  },
+  {
+   "id": "LPIlN3eSvxR",
+   "name": "SJC dx laterality list paired",
+   "program": {
+    "id": "eMcSwmTFgh0"
+   },
+   "condition": "d2:hasValue(#{diagtop}) && d2:validatePattern(#{diagtop}, '^(079|080|081|098|099|301|310|312|341|342|343|348|349|384|400|401|402|403|441|442|446|447|471|472|491|492|500|501|502|503|504|505|506|508|509|569|570|620|621|629|630|631|649|659|669|690|691|692|693|694|695|696|698|699|740|741|749|754)$')",
+   "description": "SEER Program Coding and Staging Manual 2026, Laterality (TrialMaster TUMLAT_DCF_1 / TUMLAT_DVA_1)",
+   "programRuleActions": [
+    {
+     "id": "Jf30gw7LdoB"
+    }
+   ],
+   "programStage": {
+    "id": "I0X6bIX8pcP"
+   }
+  },
+  {
+   "id": "NJUZIvAdHDO",
+   "name": "SJC dx laterality check paired",
+   "program": {
+    "id": "eMcSwmTFgh0"
+   },
+   "condition": "d2:hasValue(#{diagtop}) && d2:validatePattern(#{diagtop}, '^(079|080|081|098|099|301|310|312|341|342|343|348|349|384|400|401|402|403|441|442|446|447|471|472|491|492|500|501|502|503|504|505|506|508|509|569|570|620|621|629|630|631|649|659|669|690|691|692|693|694|695|696|698|699|740|741|749|754)$') && d2:hasValue(#{tumlat}) && !d2:validatePattern(#{tumlat}, '^(1|2|3|4|9)$')",
+   "description": "SEER Program Coding and Staging Manual 2026, Laterality (TrialMaster TUMLAT_DCF_1 / TUMLAT_DVA_1)",
+   "programRuleActions": [
+    {
+     "id": "Zon91fGtbki"
+    }
+   ],
+   "programStage": {
+    "id": "I0X6bIX8pcP"
+   }
+  },
+  {
+   "id": "EuT5k6yz907",
+   "name": "SJC dx laterality list midline",
+   "program": {
+    "id": "eMcSwmTFgh0"
+   },
+   "condition": "d2:hasValue(#{diagtop}) && d2:validatePattern(#{diagtop}, '^(443|444|445|700|710|711|712|713|714|722|723|724|725)$')",
+   "description": "SEER Program Coding and Staging Manual 2026, Laterality (TrialMaster TUMLAT_DCF_1 / TUMLAT_DVA_1)",
+   "programRuleActions": [
+    {
+     "id": "bt1niyoGLLG"
+    }
+   ],
+   "programStage": {
+    "id": "I0X6bIX8pcP"
+   }
+  },
+  {
+   "id": "vGzJP17fMbN",
+   "name": "SJC dx laterality check midline",
+   "program": {
+    "id": "eMcSwmTFgh0"
+   },
+   "condition": "d2:hasValue(#{diagtop}) && d2:validatePattern(#{diagtop}, '^(443|444|445|700|710|711|712|713|714|722|723|724|725)$') && d2:hasValue(#{tumlat}) && !d2:validatePattern(#{tumlat}, '^(1|2|3|4|5|9)$')",
+   "description": "SEER Program Coding and Staging Manual 2026, Laterality (TrialMaster TUMLAT_DCF_1 / TUMLAT_DVA_1)",
+   "programRuleActions": [
+    {
+     "id": "f2QCm9ljauk"
+    }
+   ],
+   "programStage": {
+    "id": "I0X6bIX8pcP"
+   }
+  },
+  {
+   "id": "NUsFL4i9JQb",
+   "name": "SJC dx laterality not a paired site",
+   "program": {
+    "id": "eMcSwmTFgh0"
+   },
+   "condition": "d2:hasValue(#{diagtop}) && d2:validatePattern(#{diagtop}, '^(000|001|002|003|004|005|006|008|009|019|020|021|022|024|028|029|030|031|039|040|041|048|049|050|051|052|058|059|060|061|062|068|069|088|089|100|101|102|103|104|108|109|110|111|112|113|118|119|129|130|131|132|138|139|140|142|148|150|151|152|153|154|155|158|159|160|161|162|163|164|165|166|168|169|170|171|172|173|178|179|180|181|182|183|184|185|186|187|188|189|199|209|210|211|212|218|220|221|23|239|240|241|248|249|250|251|252|253|254|257|258|259|260|268|269|311|313|318|319|320|321|322|323|328|329|339|379|380|381|382|383|388|390|398|399|408|409|410|411|412|418|419|420|421|422|423|424|440|448|449|470|473|474|475|476|478|479|480|481|482|488|490|493|494|495|496|498|499|510|511|512|518|519|529|530|531|538|539|540|541|542|543|548|549|559|571|572|573|574|577|578|579|589|600|601|602|608|609|619|632|637|638|639|670|671|672|673|674|675|676|677|678|679|680|681|688|689|701|709|715|716|717|718|719|720|721|728|729|739|750|751|752|753|755|758|759|760|761|762|763|764|765|767|768|770|771|772|773|774|775|778|779|809)$')",
+   "description": "SEER Program Coding and Staging Manual 2026, Laterality (TrialMaster TUMLAT_DCF_1 / TUMLAT_DVA_1)",
+   "programRuleActions": [
+    {
+     "id": "dTZpf2xfY5w"
+    }
+   ],
+   "programStage": {
+    "id": "I0X6bIX8pcP"
+   },
+   "priority": 1
   }
  ],
  "programRuleActions": [
@@ -94993,6 +95153,65 @@
    "content": "This morphology is not on the SEER list of valid morphologies for this topography (unknown). Check the topography and the morphology.",
    "dataElement": {
     "id": "aGP8BKxB4G2"
+   }
+  },
+  {
+   "id": "Jf30gw7LdoB",
+   "programRule": {
+    "id": "LPIlN3eSvxR"
+   },
+   "programRuleActionType": "SHOWOPTIONGROUP",
+   "dataElement": {
+    "id": "sscy5ie7m8U"
+   },
+   "optionGroup": {
+    "id": "epJ8NPgwxB5"
+   }
+  },
+  {
+   "id": "Zon91fGtbki",
+   "programRule": {
+    "id": "NJUZIvAdHDO"
+   },
+   "programRuleActionType": "SHOWERROR",
+   "content": "This laterality does not fit the topography: it is a paired site, and 'midline tumor' applies only to brain, cranial nerve, cerebral meninges and skin of face, scalp, neck and trunk sites. Choose one of the options offered.",
+   "dataElement": {
+    "id": "sscy5ie7m8U"
+   }
+  },
+  {
+   "id": "bt1niyoGLLG",
+   "programRule": {
+    "id": "EuT5k6yz907"
+   },
+   "programRuleActionType": "SHOWOPTIONGROUP",
+   "dataElement": {
+    "id": "sscy5ie7m8U"
+   },
+   "optionGroup": {
+    "id": "qPB22ViGZrK"
+   }
+  },
+  {
+   "id": "f2QCm9ljauk",
+   "programRule": {
+    "id": "vGzJP17fMbN"
+   },
+   "programRuleActionType": "SHOWERROR",
+   "content": "This laterality does not fit the topography: it is a paired site. Choose one of the options offered.",
+   "dataElement": {
+    "id": "sscy5ie7m8U"
+   }
+  },
+  {
+   "id": "dTZpf2xfY5w",
+   "programRule": {
+    "id": "NUsFL4i9JQb"
+   },
+   "programRuleActionType": "ASSIGN",
+   "data": "'0'",
+   "dataElement": {
+    "id": "sscy5ie7m8U"
    }
   }
  ],

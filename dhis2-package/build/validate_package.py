@@ -251,6 +251,8 @@ for r in meta["programRules"]:
     for a in r["programRuleActions"]:
         act = actions[a["id"]]
         m = re.search(r"d2:validatePattern\(#\{diagtop\}, '\^\(([^)]*)\)\$'\)", r["condition"])
+        if act.get("dataElement", {}).get("id") != des["SJC_DIAGMORP"]["id"]:
+            continue
         if act["programRuleActionType"] == "SHOWOPTIONGROUP" and m:
             for t in m.group(1).split("|"):
                 shown[t].append(groups[act["optionGroup"]["id"]])
@@ -272,6 +274,52 @@ for t in TOP:
             if wrong <= 5:
                 bad("SEER filter disagrees for topography %s, morphology %s" % (t, mcode))
 print("morphology filter: %d topography x morphology pairs checked against SEER, %d mismatches" % (pairs, wrong))
+
+# ---------------------------------------------------------------- laterality filter (SEER)
+# Re-derive from seer_laterality_sites.csv what each topography should allow and compare with the package's rules.
+LAT = [o["code"] for o in meta["options"] if o["optionSet"]["id"] == des["SJC_TUMLAT"]["optionSet"]["id"]]
+lat_id = des["SJC_TUMLAT"]["id"]
+want = {}
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "seer_laterality_sites.csv"), encoding="utf-8") as fh:
+    for row in _csv.DictReader(fh):
+        a, _, b = row["icd_o_3_codes"].partition("-")
+        for i in range(int(a[1:]), int(b[1:] if b else a[1:]) + 1):
+            want[i] = {"1", "2", "3", "4", "9"} | ({"5"} if row["midline_code_5_allowed"] == "yes" else set())
+lat_show, lat_err, lat_assign = collections.defaultdict(list), [], set()
+for r in meta["programRules"]:
+    m = re.search(r"d2:validatePattern\(#\{diagtop\}, '\^\(([^)]*)\)\$'\)", r["condition"])
+    for a in r["programRuleActions"]:
+        act = actions[a["id"]]
+        if not m or act.get("dataElement", {}).get("id") != lat_id:
+            continue
+        tops = set(m.group(1).split("|"))
+        if act["programRuleActionType"] == "SHOWOPTIONGROUP":
+            for t in tops:
+                lat_show[t].append(groups[act["optionGroup"]["id"]])
+        elif act["programRuleActionType"] == "SHOWERROR":
+            mm = re.search(r"!d2:validatePattern\(#\{tumlat\}, '\^\(([^)]*)\)\$'\)", r["condition"])
+            lat_err.append((tops, set(mm.group(1).split("|"))))
+        elif act["programRuleActionType"] == "ASSIGN" and act["data"] == "'0'":
+            lat_assign |= tops
+lpairs = lwrong = 0
+for t in TOP:
+    review = t in G.LATERALITY_UNDER_REVIEW
+    exp = want.get(int(t))
+    for v in LAT:
+        lpairs += 1
+        offered = v in lat_show[t][0] if len(lat_show[t]) == 1 else (not lat_show[t])
+        blocked = any(t in ts and v not in ok for ts, ok in lat_err)
+        if review:
+            ok = offered and not blocked and t not in lat_assign and not lat_show[t]
+        elif exp is None:
+            ok = t in lat_assign and not lat_show[t] and not blocked
+        else:
+            ok = t not in lat_assign and len(lat_show[t]) == 1 and offered == (v in exp) and blocked == (v not in exp)
+        if not ok:
+            lwrong += 1
+            if lwrong <= 5:
+                bad("laterality filter disagrees with SEER for topography %s, laterality %s" % (t, v))
+print("laterality filter: %d topography x laterality pairs checked against SEER, %d mismatches" % (lpairs, lwrong))
 
 print("\nRESULT: %s" % ("OK - no problems found" if not problems else "%d PROBLEM(S)" % len(problems)))
 for p in problems[:40]:
